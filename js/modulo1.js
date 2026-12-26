@@ -332,7 +332,7 @@ const Mod1 = (() => {
       <ol><li>Multiplique cada algarismo de cima pelo de baixo. Se der 10 ou mais, escreva a unidade e “vai” a dezena, que é somada na próxima multiplicação.</li>
       <li>Com 2 algarismos embaixo: primeiro tudo pelas unidades (23 × 4 = 92); depois tudo pelas dezenas (23 × 1 = 23), escrito <b>uma casa para a esquerda</b>, porque aquele 1 vale 10.</li>
       <li>Some as linhas.</li></ol>
-      <div class="regra">Multiplicar por 10, 100, 1000 é só acrescentar 1, 2 ou 3 zeros.</div>`
+      <div class="regra">Para multiplicar um número <b>inteiro</b> por 10, 100 ou 1.000, acrescente 1, 2 ou 3 zeros. Se o número tem vírgula, é ela que anda para a direita: 2,5 × 10 = 25.</div>`
     },
     {
       id: 'divisao', nome: 'Divisão com resto', gerar: n => divisao(n),
@@ -363,14 +363,14 @@ const Mod1 = (() => {
       <p>Com vários fatores, conte os negativos: quantidade <b>par</b> dá +, <b>ímpar</b> dá −.</p>
       <p><b>Adição</b> — é diferente:</p>
       <ul><li>Sinais iguais: some e mantenha o sinal. (−3) + (−5) = −8.</li>
-      <li>Sinais diferentes: faça o maior menos o menor e fique com o sinal do maior. (−9) + (+4) = −5.</li></ul>
+      <li>Sinais diferentes: esqueça os sinais por um momento, faça o maior menos o menor (9 − 4 = 5) e ponha o sinal de quem está mais longe do zero. (−9) + (+4) = −5, porque o 9 é maior que o 4 e tem o sinal de menos.</li></ul>
       <div class="regra"><b>Subtração</b> vira soma do oposto: (−2) − (−7) = (−2) + (+7) = +5.</div>`
     },
     {
       id: 'expressoes', nome: 'Expressões numéricas', gerar: n => expressoes(n),
       texto: `<p>Numa expressão, a ordem das contas muda o resultado. Siga sempre esta sequência:</p>
       <ol><li>Primeiro o que está dentro dos <b>parênteses ( )</b>, depois <b>colchetes [ ]</b>, depois <b>chaves { }</b> — sempre de dentro para fora.</li>
-      <li>Dentro de cada parte: <b>× e ÷ primeiro</b>, na ordem em que aparecem.</li>
+      <li>Dentro de cada parte: <b>× e ÷ primeiro</b>, na ordem em que aparecem. (Se houver potência ou raiz, assunto do Módulo 4, elas vêm antes de × e ÷.)</li>
       <li>Por último <b>+ e −</b>, também na ordem em que aparecem, da esquerda para a direita.</li></ol>
       <div class="regra">Pegadinha comum: 10 − 4 + 2 = 8 (e não 4). Soma e subtração têm a mesma força; vale a ordem da esquerda para a direita.</div>
       <p>No exemplo abaixo, a parte que está sendo resolvida em cada passo fica destacada.</p>`

@@ -4,6 +4,7 @@
    - Produtos notáveis e fatoração: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=14
    - Equações e inequações do 1º grau: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44
    - Sistemas de equações do 1º grau (adição e substituição): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24
+   - Regra "passa com a operação contrária": material do usuário (e-book 5 do prof. Raffaías) e o material teórico da OBMEP, conferidos em 26/12/2026
    - Equações do 2º grau (fórmula resolvente, soma e produto): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=25 */
 'use strict';
 const Mod5 = (() => {
@@ -145,19 +146,21 @@ const Mod5 = (() => {
   }
 
   // ================= EQUAÇÃO DO 1º GRAU =================
+  // o mesmo passo dito pelo atalho: "o + 5 passa como − 5"
+  const passa = (k, l = '') => `(pelo atalho: o ${k < 0 ? '−' : '+'} ${poli([[Math.abs(k), l]])} passa para o outro lado como ${k < 0 ? '+' : '−'} ${poli([[Math.abs(k), l]])})`;
   // resolve p·x + q = r·x + s e devolve os passos
   function passos1(p, q, r, s) {
     const P = p - r, S = s - q, x = S / P, out = [];
-    if (r) out.push(`Há x dos dois lados. Deixe só à esquerda: ${tira(r, 'x')}. Fica ${p1(P, q)} = ${fmt(s)}`);
-    if (q) out.push(`Para o ${mais(q)} sumir da esquerda, ${tira(q)}. Fica ${poli([[P, 'x']])} = ${fmt(S)}`);
-    if (P !== 1) out.push(`${poli([[P, 'x']])} quer dizer ${fmt(P)} vezes x. Para desfazer, divida os dois lados por ${neg(P)}: x = ${fmt(S)} ÷ ${neg(P)} = ${b(fmt(x))}`);
+    if (r) out.push(`Há x dos dois lados. Deixe só à esquerda: ${tira(r, 'x')} ${passa(r, 'x')}. Fica ${p1(P, q)} = ${fmt(s)}`);
+    if (q) out.push(`Para o ${mais(q)} sumir da esquerda, ${tira(q)} ${passa(q)}. Fica ${poli([[P, 'x']])} = ${fmt(S)}`);
+    if (P !== 1) out.push(`${poli([[P, 'x']])} quer dizer ${fmt(P)} vezes x. O ${fmt(P)} está multiplicando, então passa dividindo${P < 0 ? ', e leva o sinal de menos junto' : ''}: x = ${fmt(S)} ÷ ${neg(P)} = ${b(fmt(x))}`);
     else out.push(`x = ${b(fmt(x))}`);
     out.push(`Confira: troque o x por ${neg(x)} na equação. Os dois lados dão ${fmt(p * x + q)}`);
     return out;
   }
   function equacao1(nv) {
     const tipo = pick({ 1: ['ax', 'xb', 'axb', 'axb'], 2: ['dois', 'dois', 'axb'], 3: ['par', 'par', 'fr'] }[nv]);
-    const qx = (x, S, P) => v => v.r === -x && x ? 'Confira o sinal ao passar o termo para o outro lado' : v.r === S * P && P !== 1 ? 'Era para dividir, e não multiplicar' : '';
+    const qx = (x, S, P) => v => v.r === -x && x ? 'Confira o sinal ao passar o termo para o outro lado' : v.r === S * P && P !== 1 ? 'O número está multiplicando o x: ele passa dividindo' : '';
     if (tipo === 'ax') { const a = rnd(2, 12), x = rnd(1, 12); return num(`${fmt(a)}x = ${fmt(a * x)}`, x, passos1(a, 0, 0, a * x), `${a} x igual a ${a * x}`, { quase: qx(x, a * x, a) }); }
     if (tipo === 'xb') { const q = sn() * rnd(1, 30), x = rnd(-5, 30); return num(`x ${mais(q)} = ${fmt(x + q)}`, x, passos1(1, q, 0, x + q), 'equação do primeiro grau', { quase: v => v.r === x + 2 * q ? 'Ao mudar de lado, o número troca de sinal' : '' }); }
     if (tipo === 'axb') { const a = rnd(2, 9), x = nv === 1 ? rnd(1, 12) : nz(-9, 12), q = sn() * rnd(1, 30); return num(`${p1(a, q)} = ${fmt(a * x + q)}`, x, passos1(a, q, 0, a * x + q), 'equação do primeiro grau', { quase: qx(x, a * x, a) }); }
@@ -170,7 +173,7 @@ const Mod5 = (() => {
       return num(`${fmt(a)}(${p1(1, k)}) = ${p1(c, s)}`, x, [`Abra o parêntese: o ${fmt(a)} multiplica cada termo de dentro. ${fmt(a)}(${p1(1, k)}) = ${p1(a, a * k)}. A equação fica ${p1(a, a * k)} = ${p1(c, s)}`, ...passos1(a, a * k, c, s)], 'equação com parênteses', { quase: v => v.r === -x ? 'Confira o sinal ao passar o termo para o outro lado' : '' });
     }
     const k = rnd(2, 6), m = nz(-8, 9), x = k * m, q = sn() * rnd(1, 15), s = m + q;
-    return num(`${fr('x', k)} ${mais(q)} = ${fmt(s)}`, x, [`Para o ${mais(q)} sumir da esquerda, ${tira(q)}. Fica ${fr('x', k)} = ${fmt(m)}`, `O x está dividido por ${k}. Para desfazer, multiplique os dois lados por ${k}`, `x = ${neg(m)} × ${k} = ${b(fmt(x))}`], 'equação com fração', { quase: v => v.r === m ? 'Falta multiplicar por ' + k : igual(v.r, m / k) ? 'Era para multiplicar por ' + k + ', e não dividir' : '' });
+    return num(`${fr('x', k)} ${mais(q)} = ${fmt(s)}`, x, [`Para o ${mais(q)} sumir da esquerda, ${tira(q)} ${passa(q)}. Fica ${fr('x', k)} = ${fmt(m)}`, `O ${k} está dividindo o x, então passa para o outro lado multiplicando`, `x = ${neg(m)} × ${k} = ${b(fmt(x))}`], 'equação com fração', { quase: v => v.r === m ? 'Falta multiplicar por ' + k : igual(v.r, m / k) ? 'O ' + k + ' está dividindo o x: ele passa multiplicando' : '' });
   }
 
   // ================= INEQUAÇÃO DO 1º GRAU =================
@@ -296,7 +299,7 @@ const Mod5 = (() => {
       const [A, B] = E.x === D.x ? [E, D] : Math.abs(E.x) > Math.abs(D.x) ? [E, D] : [D, E];
       if (B.x) return `Há x dos dois lados. Escreva <b>${fmt(B.x)}</b>${op(B.x)} e toque em "Tirar esse tanto de x dos dois lados".`;
       if (A.n) return `Junto do x há ${mais(A.n)}. Para ele sumir, escreva <b>${fmt(A.n)}</b>${op(A.n)} e toque em "Tirar esse número dos dois lados".`;
-      return `${poli([[A.x, 'x']])} quer dizer ${fmt(A.x)} vezes x. Escreva <b>${fmt(A.x)}</b> e toque em "Dividir os dois lados por ele".`;
+      return `${poli([[A.x, 'x']])} quer dizer ${fmt(A.x)} vezes x. O contrário de multiplicar é dividir. Escreva <b>${fmt(A.x)}</b> e toque em "Dividir os dois lados por ele".`;
     };
     const isolado = () => (E.x === 1 && !E.n && !D.x) || (D.x === 1 && !D.n && !E.x);
     function faz(op) {
@@ -327,6 +330,44 @@ const Mod5 = (() => {
       el.querySelector('.rec').onclick = () => { E = { ...E0 }; D = { ...D0 }; fim = false; cls = ''; msg = 'De volta ao começo.'; desenha(); };
     }
     novo();
+  }
+
+  // ================= RECURSO: MUDE O NÚMERO DE LADO =================
+  function mudaLado(el) {
+    const OPS = { som: ['somando', '+'], sub: ['subtraindo', '−'], mul: ['multiplicando', '×'], div: ['dividindo', '÷'] };
+    const CONTRA = { som: 'sub', sub: 'som', mul: 'div', div: 'mul' }, faz = { som: (u, v) => u + v, sub: (u, v) => u - v, mul: (u, v) => u * v, div: (u, v) => u / v };
+    let vez = 0, q, esc;
+    const novo = () => {
+      const tipo = ['mul', 'div', 'som', 'sub', 'neg'][vez++ % 5]; esc = null;
+      if (tipo === 'mul' || tipo === 'neg') { const k = (tipo === 'neg' ? -1 : 1) * rnd(2, 6), x = rnd(2, 9); q = { t: 'mul', k, x, d: k * x, en: `${fmt(k)}x`, neg: tipo === 'neg' }; }
+      else if (tipo === 'div') { const k = rnd(2, 6), d = rnd(2, 9); q = { t: 'div', k, d, x: k * d, en: fr('x', k) }; }
+      else { const k = rnd(2, 9), d = rnd(k + 1, 20); q = { t: tipo, k, d, x: tipo === 'som' ? d - k : d + k, en: `x ${tipo === 'som' ? '+' : '−'} ${k}` }; }
+      desenha();
+    };
+    // valor do lado esquerdo quando se troca o x por v
+    const testa = v => faz[q.t](v, q.k);
+    const mostraTeste = v => q.t === 'mul' ? `${fmt(q.k)} × ${neg(v)}` : `${fmt(v)} ${OPS[q.t][1]} ${fmt(q.k)}`;
+    function desenha() {
+      const certo = CONTRA[q.t], ok = esc === certo; let msg = '';
+      if (esc) {
+        const v = faz[esc](q.d, q.k), ct = `x = ${fmt(q.d)} ${OPS[esc][1]} ${neg(q.k)}`, inteiro = Number.isInteger(v);
+        msg = ok ? `<b>Isso!</b> O ${fmt(q.k)} está ${OPS[q.t][0]}, então passa ${OPS[certo][0]}: ${ct} = <b>${fmt(v)}</b>. Conferindo: ${mostraTeste(v)} = ${fmt(q.d)}.${q.neg ? ' O sinal de menos foi junto, sem trocar.' : ''}`
+          : `Ainda não. ${ct}${inteiro ? ` daria ${fmt(v)}. Teste: ${mostraTeste(v)} = ${fmt(testa(v))}, e deveria dar ${fmt(q.d)}` : ' não dá um número que sirva'}. O ${fmt(q.k)} está <b>${OPS[q.t][0]}</b> no lado esquerdo. Qual é a operação contrária?`;
+      }
+      el.innerHTML = `<h2>Mude o número de lado</h2><p>Para deixar o x sozinho, o <b>${fmt(q.k)}</b> precisa ir para o outro lado. Como ele passa?</p>
+        <p class="eq3">${q.en} = ${fmt(q.d)}</p>
+        <div class="acts">${Object.keys(OPS).map(k => `<button type="button" data-op="${k}" aria-pressed="${esc === k}"${ok ? ' disabled' : ''}>Passa ${OPS[k][0]}</button>`).join('')}</div>
+        <p class="msg3 ${esc ? (ok ? 'bom' : 'mau') : ''}" role="status">${msg || 'Olhe o que o número faz com o x e escolha.'}</p>
+        <div class="acts"><button type="button" class="outro">Outra equação</button></div>`;
+      el.querySelectorAll('[data-op]').forEach(x => x.onclick = () => { esc = x.dataset.op; desenha(); (el.querySelector(`[data-op="${esc}"]:not([disabled])`) || el.querySelector('.outro')).focus({ preventScroll: true }); });
+      el.querySelector('.outro').onclick = () => { novo(); el.querySelector('[data-op]').focus({ preventScroll: true }); };
+    }
+    novo();
+  }
+  // a aula da equação tem dois recursos: o atalho e, depois, a balança que mostra por que ele funciona
+  function extraEq(el) {
+    el.innerHTML = '<div class="rec1"></div><hr class="sep"><div class="rec2"></div>';
+    mudaLado(el.querySelector('.rec1')); balanca(el.querySelector('.rec2'));
   }
 
   // ================= RECURSO: BHASKARA PASSO A PASSO =================
@@ -458,7 +499,7 @@ const Mod5 = (() => {
       ${resumo('quadrado do primeiro, dobro de um vezes o outro, quadrado do segundo. Não esqueça o do meio.')}`
     },
     {
-      id: 'equacao1', nome: 'Equação do 1º grau', gerar: equacao1, n: 8, extra: balanca, dica: 'Respostas inteiras. Use o sinal de menos se precisar.',
+      id: 'equacao1', nome: 'Equação do 1º grau', gerar: equacao1, n: 8, extra: extraEq, dica: 'Respostas inteiras. Use o sinal de menos se precisar.',
       texto: `<p>Uma <b>equação</b> é uma pergunta: <b>que número o x precisa ser para os dois lados ficarem iguais?</b></p>
       <h3>Uma situação</h3>
       <p>3 caixas iguais e mais 5 balas soltas somam 20 balas. Quantas balas há em cada caixa?</p>
@@ -471,13 +512,23 @@ const Mod5 = (() => {
       <h3>Como saber o que fazer</h3>
       <p>O objetivo é deixar o <b>x sozinho</b>. Para isso, desfaça o que está junto dele com a operação contrária:</p>
       <table><thead><tr><th>Junto do x há…</th><th>Para desfazer</th></tr></thead><tbody><tr><td>+ 5</td><td>tire 5</td></tr><tr><td>− 5</td><td>some 5</td></tr><tr><td>3 vezes o x</td><td>divida por 3</td></tr><tr><td>x dividido por 3</td><td>multiplique por 3</td></tr></tbody></table>
-      <p>Muita gente diz "passa para o outro lado e troca o sinal". É um jeito rápido de falar disso.</p>
+      <h3>O atalho: passar para o outro lado</h3>
+      <p>Repare no que sobra na conta. Ao tirar 5 dos dois lados, o + 5 some da esquerda e aparece como − 5 na direita. Ao dividir os dois lados por 3, o 3 some da esquerda e aparece dividindo na direita. É por isso que se diz que o número <b>passa para o outro lado com a operação contrária</b>:</p>
+      <table class="lados"><thead><tr><th>De um lado está…</th><th>Do outro lado passa…</th><th>Exemplo</th></tr></thead><tbody>
+      <tr><td>somando</td><td><b>subtraindo</b></td><td>x + 5 = 9<br>x = 9 − 5<br><b>x = 4</b></td></tr>
+      <tr><td>subtraindo</td><td><b>somando</b></td><td>x − 5 = 9<br>x = 9 + 5<br><b>x = 14</b></td></tr>
+      <tr><td>multiplicando</td><td><b>dividindo</b></td><td>3x = 12<br>x = 12 ÷ 3<br><b>x = 4</b></td></tr>
+      <tr><td>dividindo</td><td><b>multiplicando</b></td><td>${fr('x', 3)} = 12<br>x = 12 × 3<br><b>x = 36</b></td></tr></tbody></table>
+      <p>Na nossa equação das balas, o atalho fica assim:</p>
+      ${conta([['3x + 5 = 20', 'primeiro sai o número que está somando'], ['3x = 20 − 5', 'o 5 estava somando: passou subtraindo'], ['3x = 15', 'fiz a conta'], [`x = ${fr(15, 3)}`, 'o 3 estava multiplicando o x: passou dividindo'], [b('x = 5'), '15 ÷ 3 = 5']])}
+      <h3>Dois cuidados com o atalho</h3>
+      <ul><li><b>Quem passa dividindo não troca de sinal.</b> Em −3x = 12, o −3 está multiplicando. Ele passa dividindo com o menos junto: x = 12 ÷ (−3) = <b>−4</b>. Só troca de sinal o número que estava somando ou subtraindo.</li><li><b>Comece por quem soma ou subtrai.</b> O número que multiplica o x fica por último. Assim a conta não se enche de frações.</li></ul>
       <h3>E se houver x dos dois lados?</h3>
       <p>Junte os x em um lado só, tirando a mesma quantidade de x dos dois:</p>
-      ${conta([['5x + 1 = 2x + 13', 'há x dos dois lados'], ['3x + 1 = 13', 'tirei 2x dos dois lados'], ['3x = 12', 'tirei 1 dos dois lados'], [b('x = 4'), 'dividi os dois lados por 3']])}
+      ${conta([['5x + 1 = 2x + 13', 'há x dos dois lados'], ['3x + 1 = 13', 'tirei 2x dos dois lados: o 2x passou subtraindo'], ['3x = 12', 'tirei 1 dos dois lados: o 1 passou subtraindo'], [b('x = 4'), 'o 3 multiplicava e passou dividindo: 12 ÷ 3']])}
       <h3>E se houver parênteses?</h3>
       <p>Abra o parêntese antes: em 2(x + 3), o 2 multiplica os dois termos e dá 2x + 6. Depois resolva como as outras.</p>
-      ${resumo('faça a mesma coisa dos dois lados até o x ficar sozinho. No fim, troque o x pelo número e confira.')}`
+      ${resumo('para deixar o x sozinho, cada número passa para o outro lado com a operação contrária: mais vira menos, vezes vira divisão, e o inverso também. No fim, troque o x pelo número e confira.')}`
     },
     {
       id: 'inequacao', nome: 'Inequação do 1º grau', gerar: inequacao, n: 6,

@@ -50,5 +50,6 @@ Os textos e exercícios foram escritos para o app. Os assuntos e as regras foram
 
 - Produtos notáveis e fatoração: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=14
 - Equações e inequações do 1º grau: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44
+- Material teórico da OBMEP, equações do 1º grau (prof. Francisco Bruno Holanda), conferido em 26/12/2026: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/5w5mm3k6nicko.pdf
 - Sistemas de equações do 1º grau: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24
 - Equações do 2º grau (fórmula resolvente, soma e produto): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=25

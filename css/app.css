@@ -1,15 +1,24 @@
 /* App de Matemática — estilos compartilhados */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f5f7fa,#11161d);--sup:light-dark(#ffffff,#1a212b);--line:light-dark(#d9e0e8,#303a47);
-  --ink:light-dark(#1b2530,#e8edf3);--soft:light-dark(#566473,#a3b0bf);
-  --topo:light-dark(#1f3f66,#182c45);                 /* faixa do cabeçalho */
-  --main:light-dark(#1f3f66,#a9c7ec);                 /* destaque em texto */
-  --acc:light-dark(#2a62a8,#7fb0ea);--onacc:light-dark(#ffffff,#0e1a28); /* botões e links; texto sobre eles */
-  --dif:light-dark(#9a5b00,#e9b35c);                  /* contraste: "vai um", primos, seta inversa */
-  --ok:light-dark(#1b7a48,#6fd09c);--okbg:light-dark(#edf7f1,#15291f);--bad:light-dark(#b83232,#f08c8c);--badbg:light-dark(#fcf0f0,#331c1e);--mark:light-dark(#dfeafa,#2b4566)}
+  --bg:#f5f7fa;--sup:#ffffff;--line:#d9e0e8;
+  --ink:#1b2530;--soft:#566473;
+  --topo:#1f3f66;                 /* faixa do cabeçalho */
+  --main:#1f3f66;                 /* destaque em texto */
+  --acc:#2a62a8;--onacc:#ffffff; /* botões e links; texto sobre eles */
+  --dif:#9a5b00;                  /* contraste: "vai um", primos, seta inversa */
+  --ok:#1b7a48;--okbg:#edf7f1;--bad:#b83232;--badbg:#fcf0f0;--mark:#dfeafa;
+  --sobreok:#fff;
+  --c2:#dfe6ff;
+  --c3:#ffe2da;
+  --c5:#fff1a8;
+  --c7:#efdcfb;
+  --difbg:#fbf1df}
+/* modo escuro: por media query, porque light-dark() não existe em navegadores antigos (iPhone 6, por exemplo) */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11161d;--sup:#1a212b;--line:#303a47;--ink:#e8edf3;--soft:#a3b0bf;--topo:#182c45;--main:#a9c7ec;--acc:#7fb0ea;--onacc:#0e1a28;--dif:#e9b35c;--ok:#6fd09c;--okbg:#15291f;--bad:#f08c8c;--badbg:#331c1e;--mark:#2b4566;--sobreok:#0b1a11;--c2:#232c52;--c3:#4a2419;--c5:#4a3d00;--c7:#3c2350;--difbg:#38290f}}
+:root[data-theme=dark]{--bg:#11161d;--sup:#1a212b;--line:#303a47;--ink:#e8edf3;--soft:#a3b0bf;--topo:#182c45;--main:#a9c7ec;--acc:#7fb0ea;--onacc:#0e1a28;--dif:#e9b35c;--ok:#6fd09c;--okbg:#15291f;--bad:#f08c8c;--badbg:#331c1e;--mark:#2b4566;--sobreok:#0b1a11;--c2:#232c52;--c3:#4a2419;--c5:#4a3d00;--c7:#3c2350;--difbg:#38290f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer}
 a{color:var(--acc)}
@@ -19,9 +28,9 @@ a{color:var(--acc)}
 /* Cabeçalho */
 header{background:var(--topo);color:#fff;padding:22px 16px 0}
 header .in{max-width:820px;margin:auto}
-header:not(:has(.tabs)){padding-bottom:20px}
+header.sem{padding-bottom:20px}
 header .voltar{color:#fff;opacity:.9;text-decoration:none;font-weight:800;font-size:15px}
-header h1{letter-spacing:-.01em;font-size:clamp(30px,6vw,46px);margin-top:6px}
+header h1{letter-spacing:-.01em;font-size:30px;font-size:clamp(30px,6vw,46px);margin-top:6px}
 header p{margin:8px 0 0;opacity:.95}
 .tabs{display:flex;gap:6px;margin-top:14px}
 .tabs button{flex:1 1 0;max-width:200px;height:52px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.14);color:#fff;font:700 19px Nunito,system-ui,sans-serif}
@@ -51,7 +60,7 @@ main{max-width:852px;margin:20px auto 40px;padding:0 16px;display:grid;gap:16px}
 .opt input{width:22px;height:22px;accent-color:var(--acc)}
 
 /* Lista de exercícios */
-.qt{font-size:clamp(26px,5vw,34px)!important;margin-bottom:14px!important}
+.qt{font-size:26px!important;font-size:clamp(26px,5vw,34px)!important;margin-bottom:14px!important}
 .qt span{color:var(--acc)}
 .dica{margin:-6px 0 12px;color:var(--soft);font-size:15px}
 .lista{display:grid;gap:8px}
@@ -161,13 +170,13 @@ sup{font-size:.65em;line-height:0}
 
 /* Crivo de Eratóstenes */
 .crivo{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
-.crivo button{height:44px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 clamp(14px,3.6vw,19px) Nunito,system-ui,sans-serif}
-.crivo .primo{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0b1a11)}
+.crivo button{height:44px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Nunito,system-ui,sans-serif;font:700 clamp(14px,3.6vw,19px) Nunito,system-ui,sans-serif}
+.crivo .primo{background:var(--ok);border-color:var(--ok);color:var(--sobreok)}
 .crivo .risc{text-decoration:line-through;color:var(--soft);background:var(--line)}
-.crivo .c2{background:light-dark(#dfe6ff,#232c52)}
-.crivo .c3{background:light-dark(#ffe2da,#4a2419)}
-.crivo .c5{background:light-dark(#fff1a8,#4a3d00)}
-.crivo .c7{background:light-dark(#efdcfb,#3c2350)}
+.crivo .c2{background:var(--c2)}
+.crivo .c3{background:var(--c3)}
+.crivo .c5{background:var(--c5)}
+.crivo .c7{background:var(--c7)}
 
 /* Regra de três: tabela, setas e montador */
 .tr3{border-collapse:collapse;margin:8px 0}
@@ -201,7 +210,7 @@ mark:has(.fr){display:inline-block}
 .rz .ix{font-size:.55em;line-height:1;align-self:flex-start;margin:0 -.45em 0 0;min-width:.6em;text-align:right}
 
 /* A vírgula que anda */
-.visor{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px;padding:18px 10px;border-radius:10px;background:var(--bg);font:700 clamp(26px,7vw,40px)/1.2 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.visor{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 14px;padding:18px 10px;border-radius:10px;background:var(--bg);font:700 26px/1.2 Nunito,system-ui,sans-serif;font:700 clamp(26px,7vw,40px)/1.2 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .visor .ap{opacity:.3}
 .visor .vir{color:var(--acc);font-weight:800;margin:0 .06em}
 .visor sup{font-size:.6em;line-height:0;color:var(--acc)}
@@ -225,7 +234,7 @@ mark:has(.fr){display:inline-block}
 .balanca{max-width:520px;margin:14px auto 6px}
 .braco{display:flex;align-items:flex-end;gap:8px;padding:0 6px;border-bottom:8px solid var(--main);border-radius:0 0 6px 6px;transition:transform .6s;transform-origin:50% 100%}
 .balanca.torta .braco{transform:rotate(-7deg)}
-.prato{flex:1 1 0;min-height:66px;display:grid;place-items:center;padding:8px;border-radius:12px 12px 0 0;background:var(--mark);font:700 clamp(20px,5vw,28px)/1.2 Nunito,system-ui,sans-serif;text-align:center}
+.prato{flex:1 1 0;min-height:66px;display:grid;place-items:center;padding:8px;border-radius:12px 12px 0 0;background:var(--mark);font:700 20px/1.2 Nunito,system-ui,sans-serif;font:700 clamp(20px,5vw,28px)/1.2 Nunito,system-ui,sans-serif;text-align:center}
 .braco .igual{align-self:center;font:800 26px Nunito,system-ui,sans-serif;color:var(--soft)}
 .pe{width:0;height:0;margin:0 auto;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:42px solid var(--soft)}
 .campo input#bal-k{width:96px}
@@ -240,7 +249,7 @@ mark:has(.fr){display:inline-block}
 
 /* Aulas passo a passo do Módulo 5: conta comentada, caixas de balas e quadrado da soma */
 .aula h3{margin:20px 0 6px}
-.quad .meio{fill:light-dark(#fbf1df,#38290f)}
+.quad .meio{fill:var(--difbg)}
 .texto ol.pas{list-style:none;padding:0;margin:10px 0 14px;border-left:3px solid var(--line)}
 .pas li{padding:5px 0 5px 14px}
 .pas .expr{font-size:21px;line-height:1.35}
@@ -248,3 +257,15 @@ mark:has(.fr){display:inline-block}
 .cxb{width:48px;height:48px;display:grid;place-content:center;border-radius:8px;background:var(--acc);color:var(--onacc);font-style:normal;font-weight:800;font-size:22px}
 .bala{width:18px;height:18px;border-radius:50%;background:var(--dif)}
 .quad{display:block;width:100%;max-width:260px;margin:12px 0;font-family:Nunito,system-ui,sans-serif}
+.sep{border:0;border-top:1px solid var(--line);margin:26px 0}
+.texto .lados td{vertical-align:middle}
+@media(max-width:430px){.texto .lados{font-size:14px;width:100%}.texto .lados th,.texto .lados td{padding:6px 4px}}
+
+/* Navegadores sem "gap" em flex (Safari até 14.0, Chrome até 83): a classe semgap entra pelo teste no <head> */
+.semgap .tabs>*+*{margin-left:6px}
+.semgap .chips>*{margin:0 8px 8px 0}.semgap .acts>*{margin:0 10px 10px 0}
+.semgap .chips button small,.semgap .campo>*+*,.semgap .braco>*+*{margin-left:8px}
+.semgap .nivel>*,.semgap .ins>*,.semgap .opt>*{margin-right:10px}.semgap .row>*{margin-right:14px}
+.semgap .ex-lado>*{margin:0 40px 8px 0}.semgap .perg3>*{margin:0 12px 6px 0}.semgap .visor>*{margin:0 7px 4px}
+.semgap .cxp>*,.semgap .balas>*{margin:0 8px 8px 0}.semgap .bk .lin>*{margin:0 16px 8px 0}.semgap .sis>*+*{margin-top:2px}
+@media(max-width:340px){.texto .lados{font-size:12.5px}}

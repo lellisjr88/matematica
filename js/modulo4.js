@@ -396,7 +396,7 @@ const Mod4 = (() => {
     },
     {
       id: 'expnegativo', nome: 'Expoente negativo', gerar: n => expneg(n),
-      texto: `<p>Expoente negativo significa <b>inverter a base</b>. Depois disso, o expoente fica positivo.</p>
+      texto: `<p>Expoente negativo significa <b>inverter a base</b>, que não pode ser zero. Depois disso, o expoente fica positivo.</p>
       <ul><li>${pw(2, -3)} = ${fr(1, pw(2, 3))} = ${fr(1, 8)}</li><li>${pw(`(${fr(2, 3)})`, -2)} = ${pw(`(${fr(3, 2)})`, 2)} = ${fr(9, 4)}</li><li>${pw(10, -3)} = ${fr(1, '1.000')} = 0,001</li></ul>
       <p><b>Por que é assim?</b> Desça a escada: ${pw(2, 2)} = 4, ${pw(2, 1)} = 2, ${pw(2, 0)} = 1. A cada degrau, divide por 2. Continuando: ${pw(2, -1)} = ${fr(1, 2)} e ${pw(2, -2)} = ${fr(1, 4)}.</p>
       <div class="regra">O expoente negativo <b>não</b> deixa o resultado negativo: ${pw(2, -3)} é ${fr(1, 8)}, e não −8.</div>`
@@ -411,6 +411,7 @@ const Mod4 = (() => {
     {
       id: 'raizes', nome: 'Raízes', gerar: n => raizes(n),
       texto: `<p>A raiz desfaz a potência. ${rz(49)} = 7 porque ${pw(7, 2)} = 49. E ${rz(8, 3)} = 2 porque ${pw(2, 3)} = 8. O número pequeno é o <b>índice</b>; na raiz quadrada ele é 2 e não se escreve.</p>
+      <p><b>E o −7?</b> É verdade que (−7) × (−7) também dá 49, mas o símbolo ${rz(49)} indica só a raiz positiva: 7. As duas respostas, 7 e −7, aparecem quando a pergunta é uma equação, como x<sup>2</sup> = 49.</p>
       <p><b>Raiz de cabeça:</b> ${rz('1.764')}.</p>
       <ol><li>${pw(40, 2)} = 1.600 e ${pw(50, 2)} = 2.500: está entre 40 e 50.</li><li>Termina em 4, então a raiz acaba em 2 ou 8: 42 ou 48.</li><li>${pw(45, 2)} = 2.025, que é maior que 1.764. Logo, é <b>42</b>.</li></ol>
       <p><b>Se não for exata,</b> ache os quadrados vizinhos: ${rz(50)} está entre ${rz(49)} e ${rz(64)}, ou seja, entre 7 e 8.</p>

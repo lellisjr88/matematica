@@ -403,8 +403,8 @@ const Mod2 = (() => {
       texto: `<p>Um número é <b>divisível</b> por outro quando a divisão dá <b>resto zero</b>. Os critérios servem para descobrir isso sem fazer a conta:</p>
       <table><tr><th>por</th><th>olhe para…</th></tr>
       <tr><td>2</td><td>último algarismo: par</td></tr><tr><td>3</td><td>soma dos algarismos: múltiplo de 3</td></tr>
-      <tr><td>4</td><td>dois últimos: múltiplo de 4</td></tr><tr><td>5</td><td>último: 0 ou 5</td></tr>
-      <tr><td>6</td><td>vale para 2 e para 3</td></tr><tr><td>8</td><td>três últimos: múltiplo de 8</td></tr>
+      <tr><td>4</td><td>dois últimos: 00 ou múltiplo de 4</td></tr><tr><td>5</td><td>último: 0 ou 5</td></tr>
+      <tr><td>6</td><td>vale para 2 e para 3</td></tr><tr><td>8</td><td>três últimos: 000 ou múltiplo de 8</td></tr>
       <tr><td>9</td><td>soma dos algarismos: múltiplo de 9</td></tr><tr><td>10</td><td>último: 0</td></tr></table>
       <p>Exemplo: 4.572 tem soma 4 + 5 + 7 + 2 = 18. Como 18 é múltiplo de 9, o 4.572 é divisível por 9 (e por 3 também).</p>
       <div class="regra">Pegadinha comum: no 6, os <b>dois</b> critérios precisam valer. 14 é par, mas a soma é 5, então não é divisível por 6.</div>`
@@ -460,7 +460,7 @@ const Mod2 = (() => {
     },
     {
       id: 'mistos', nome: 'Números mistos', gerar: n => mistos(n), n: 8, dica: NOTA,
-      texto: `<p>Quando o numerador é maior que o denominador, a fração passa de 1 inteiro: é uma fração <b>imprópria</b>. Ela também pode ser escrita como <b>número misto</b>, com uma parte inteira e uma fração.</p>
+      texto: `<p>Quando o numerador é maior que o denominador, a fração passa de 1 inteiro: é uma fração <b>imprópria</b>. (Quando os dois são iguais, como em ${fr(4, 4)}, ela vale exatamente 1 e também é chamada de imprópria.) Ela também pode ser escrita como <b>número misto</b>, com uma parte inteira e uma fração.</p>
       <ul><li><b>Misto → fração:</b> inteiro × de baixo + de cima. ${misto(2, 3, 4)}: 2 × 4 + 3 = 11, então ${fr(11, 4)}.</li>
       <li><b>Fração → misto:</b> divida. 11 ÷ 4 = 2, resto 3, então ${misto(2, 3, 4)}.</li></ul>
       <div class="regra">${misto(2, 3, 4)} quer dizer 2 <b>mais</b> ${fr(3, 4)}, e não 2 vezes ${fr(3, 4)}. Para fazer contas, transforme em fração primeiro.</div>`
