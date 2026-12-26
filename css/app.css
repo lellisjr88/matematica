@@ -259,7 +259,9 @@ mark:has(.fr){display:inline-block}
 .quad{display:block;width:100%;max-width:260px;margin:12px 0;font-family:Nunito,system-ui,sans-serif}
 .sep{border:0;border-top:1px solid var(--line);margin:26px 0}
 .texto .lados td{vertical-align:middle}
-@media(max-width:430px){.texto .lados{font-size:14px;width:100%}.texto .lados th,.texto .lados td{padding:6px 4px}}
+.mv{color:var(--dif);font-weight:800;white-space:nowrap}
+.texto .lados td:last-child{white-space:nowrap}
+@media(max-width:430px){.texto .lados{font-size:13px;width:100%}.texto .lados th,.texto .lados td{padding:6px 4px}}
 
 /* Navegadores sem "gap" em flex (Safari até 14.0, Chrome até 83): a classe semgap entra pelo teste no <head> */
 .semgap .tabs>*+*{margin-left:6px}
@@ -268,4 +270,4 @@ mark:has(.fr){display:inline-block}
 .semgap .nivel>*,.semgap .ins>*,.semgap .opt>*{margin-right:10px}.semgap .row>*{margin-right:14px}
 .semgap .ex-lado>*{margin:0 40px 8px 0}.semgap .perg3>*{margin:0 12px 6px 0}.semgap .visor>*{margin:0 7px 4px}
 .semgap .cxp>*,.semgap .balas>*{margin:0 8px 8px 0}.semgap .bk .lin>*{margin:0 16px 8px 0}.semgap .sis>*+*{margin-top:2px}
-@media(max-width:340px){.texto .lados{font-size:12.5px}}
+@media(max-width:340px){.texto .lados{font-size:11.5px}.texto .lados th,.texto .lados td{padding:6px 2px}}
