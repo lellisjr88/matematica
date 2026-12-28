@@ -271,3 +271,5 @@ mark:has(.fr){display:inline-block}
 .semgap .ex-lado>*{margin:0 40px 8px 0}.semgap .perg3>*{margin:0 12px 6px 0}.semgap .visor>*{margin:0 7px 4px}
 .semgap .cxp>*,.semgap .balas>*{margin:0 8px 8px 0}.semgap .bk .lin>*{margin:0 16px 8px 0}.semgap .sis>*+*{margin-top:2px}
 @media(max-width:340px){.texto .lados{font-size:11.5px}.texto .lados th,.texto .lados td{padding:6px 2px}}
+/* rodapé com as fontes da aula */
+.fontes{border-top:1px solid var(--line);margin:20px 0 0;padding-top:12px;color:var(--soft);font-size:14px}
