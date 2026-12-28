@@ -311,9 +311,11 @@ const Mod2 = (() => {
 
   // ================= FRAÇÕES =================
   const irred = (maxD, minD = 2) => sorteia(() => { const d = rnd(minD, maxD); return [rnd(1, d - 1), d]; }, ([n, d]) => mdc(n, d) === 1);
-  // troca n/d por uma fração igual com K embaixo, mostrando por quanto se multiplica
-  const passoTroca = (n, d, K) => K === d ? `${fr(n, d)} já tem o ${K} embaixo: fica como está`
-    : `Troque ${fr(n, d)}. Para o ${d} virar ${K}, multiplique por ${K / d}. Faça o mesmo em cima:<br>${fr(`${n} × ${K / d}`, `${d} × ${K / d}`)} = ${b(fr(n * K / d, K))}`;
+  // caminho das setas: do K divide pelo de baixo (azul), multiplica pelo de cima (laranja) e chega ao número novo
+  const setas = (n, d, K) => `<svg class="setas" viewBox="0 0 230 124" role="img" aria-label="${K} dividido por ${d} dá ${K / d}; vezes ${n} dá ${n * K / d}"><g fill="currentColor" font-size="26" font-weight="800" text-anchor="middle"><text x="72" y="38">${n}</text><text x="72" y="82">${d}</text><text x="186" y="38" class="nv">${n * K / d}</text><text x="186" y="82">${K}</text><text x="129" y="60">=</text></g><path d="M52 49H92M162 49H210" stroke="currentColor" stroke-width="2.5"/><g class="dv"><path d="M186 92C180 116 80 116 73 94M66 102l7-9 8 8"/><text x="129" y="103">÷</text></g><g class="vz"><path d="M50 76C20 70 20 36 48 30M38 25l11 5-7 9"/><text x="13" y="59">×</text></g></svg>`;
+  // troca n/d por uma fração igual com K embaixo
+  const passoTroca = (n, d, K, qual = `Na fração ${fr(n, d)}`) => K === d ? `${qual}, o número de baixo já é ${K}: ela fica como está`
+    : `${qual}: <span class="cdv">divida</span> o ${K} pelo de baixo e <span class="cvz">multiplique</span> o resultado pelo de cima.<br><b>${K} <span class="cdv">÷</span> ${d} = ${K / d}</b> &nbsp;e&nbsp; <b>${K / d} <span class="cvz">×</span> ${n} = ${n * K / d}</b>. Fica ${b(fr(n * K / d, K))}${setas(n, d, K)}`;
   function passosSoma(n1, d1, op, n2, d2) {
     const K = mmc(d1, d2), a = n1 * K / d1, c = n2 * K / d2, mais = op === '+', r = mais ? a + c : a - c, p = [], verbo = mais ? 'somar' : 'subtrair';
     // desenho só quando cabe: frações menores que 1 e até 12 fatias
@@ -322,13 +324,13 @@ const Mod2 = (() => {
     if (d1 === d2) p.push(`Os números de baixo são iguais: as partes têm o mesmo tamanho, e já dá para ${verbo}${par(a, K, c, K)}`);
     else {
       p.push(`Os números de baixo são diferentes (${d1} e ${d2}): as partes têm tamanhos diferentes, e ainda não dá para ${verbo}${par(n1, d1, n2, d2)}`,
-        `Ache um número que sirva para os dois: o menor que está na tabuada do ${d1} e na do ${d2}. É o ${b(K)} (o MMC)`,
-        passoTroca(n1, d1, K), passoTroca(n2, d2, K) + par(a, K, c, K));
+        `Ache um número que sirva para os dois: o menor que está na tabuada do ${d1} e na do ${d2}. É o ${b(K)}, o <b>MMC</b>. Ele vai para baixo: ${fr(n1, d1)} ${op} ${fr(n2, d2)} = ${fr('?', K)}`,
+        passoTroca(n1, d1, K, `Primeira fração, ${fr(n1, d1)}`), passoTroca(n2, d2, K, `Segunda fração, ${fr(n2, d2)}`) + par(a, K, c, K));
     }
     const fim = !desenha ? '' : !mais ? pizzas([pizza(r, K, fr(r, K))])
       : r <= K ? pizzas([pizza(a, K, fr(r, K), leg(r, K), c)])
         : pizzas([pizza(a, K, '1 inteira', leg(K, K), K - a), pizza(0, K, fr(r - K, K), leg(r - K, K), r - K)], ['+']);
-    p.push(`${d1 === d2 ? '' : 'Agora as partes são iguais. '}${mais ? 'Some' : 'Subtraia'} só os números de cima: ${a} ${op} ${c} = ${r}. O ${K} de baixo não muda: ${b(fr(r, K))}${fim}`, passoSimplifica(r, K));
+    p.push(`${d1 === d2 ? '' : 'Agora as partes são iguais. '}${mais ? 'Some' : 'Subtraia'} só os números de cima; o ${K} de baixo não muda: ${fr(`${a} ${op} ${c}`, K)} = ${b(fr(r, K))}${fim}`, passoSimplifica(r, K));
     return p;
   }
   function passosMult(n1, d1, n2, d2) {
@@ -510,9 +512,13 @@ const Mod2 = (() => {
       ${pizzas([pizza(1, 2, fr(1, 2)), pizza(0, 3, fr(1, 3), 'Pizza em 3 fatias iguais, 1 pintada', 1)], ['+'])}
       <p>Não dá para contar 1 fatia grande com 1 menor. Corte as duas pizzas em fatias iguais. O MMC de 2 e 3 é 6, então serão 6 fatias:</p>
       ${pizzas([pizza(3, 6, fr(3, 6)), pizza(0, 6, fr(2, 6), 'Pizza em 6 fatias iguais, 2 pintadas', 2), pizza(3, 6, fr(5, 6), 'Pizza em 6 fatias iguais, 5 pintadas', 2)], ['+', '='])}
-      <p>De onde vieram o 3 e o 2? Multiplique em cima e embaixo pelo mesmo número:</p>
-      <ul><li>Para o 2 virar 6, multiplique por 3: ${fr('1 × 3', '2 × 3')} = ${fr(3, 6)}.</li><li>Para o 3 virar 6, multiplique por 2: ${fr('1 × 2', '3 × 2')} = ${fr(2, 6)}.</li></ul>
+      <p>De onde vieram o 3 e o 2? <span class="cdv">Divida</span> o MMC pelo número de baixo e <span class="cvz">multiplique</span> o resultado pelo de cima:</p>
+      <ul><li>${fr(1, 2)}: 6 <span class="cdv">÷</span> 2 = 3 e 3 <span class="cvz">×</span> 1 = <b>3</b></li></ul>
+      ${setas(1, 2, 6)}
+      <ul><li>${fr(1, 3)}: 6 <span class="cdv">÷</span> 3 = 2 e 2 <span class="cvz">×</span> 1 = <b>2</b></li></ul>
+      ${setas(1, 3, 6)}
       <p>Agora some só em cima: 3 + 2 = 5. O 6 não muda: <b>5 fatias de 6</b>.</p>
+      <p><b>Por que funciona?</b> A divisão 6 ÷ 2 = 3 mostra que cada fatia da primeira pizza virou 3 fatias menores. Por isso o número de cima é multiplicado por 3, e a quantidade de pizza continua a mesma.</p>
       <div class="regra"><b>Erro clássico:</b> somar embaixo. ${fr(1, 2)} + ${fr(1, 3)} <b>não</b> é ${fr(2, 5)}, que é até menor que ${fr(1, 2)}.</div>
 
       <h3>Multiplicar</h3>

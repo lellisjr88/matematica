@@ -304,3 +304,11 @@ mark:has(.fr){display:inline-block}
 .pzs em{margin:0 10px 8px 0;font-style:normal;font-weight:800;font-size:24px;color:var(--soft)}
 @media(max-width:480px){.pz svg{width:72px;height:72px}.pz,.pzs em{margin-right:5px}.pz b{font-size:14px;max-width:84px}.pzs em{font-size:20px}}
 @media(max-width:380px){.pz svg{width:58px;height:58px}.pz,.pzs em{margin-right:4px}.pz b{max-width:72px}}
+/* Setas da troca de denominador: azul divide, laranja multiplica */
+.setas{display:block;width:230px;max-width:100%;margin:8px 0;font-family:Nunito,system-ui,sans-serif}
+.setas .dv path,.setas .vz path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.setas .dv path{stroke:var(--acc)}.setas .vz path{stroke:var(--dif)}
+.setas .dv text,.setas .vz text{font-size:22px;font-weight:800;text-anchor:middle}
+.setas .dv text,.cdv{fill:var(--acc);color:var(--acc)}.setas .vz text,.cvz{fill:var(--dif);color:var(--dif)}
+.cdv,.cvz{font-weight:800}
+.setas .nv{fill:var(--ok)}
