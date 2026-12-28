@@ -44,6 +44,9 @@ js/modulo5.js     geradores e textos do Módulo 5
 
 Site estático: não precisa de instalação nem servidor. Para testar no computador, abra o `index.html` no navegador.
 
+## Regra de conteúdo
+Só entra em uma aula o que tem **fonte oficial**: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Sem fonte oficial, não entra. A fonte e a data da conferência ficam anotadas neste arquivo. As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
+
 ## Fontes de conferência do Módulo 5
 
 Os textos e exercícios foram escritos para o app. Os assuntos e as regras foram conferidos nos módulos gratuitos do Portal da OBMEP (IMPA):
