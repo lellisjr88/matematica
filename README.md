@@ -81,6 +81,7 @@ Os textos e exercícios foram escritos para o app. As regras foram comparadas co
 - Clubes de Matemática da OBMEP, grandezas proporcionais: https://clubes.obmep.org.br/blog/sala-de-estudo-grandezas-proporcionais-regras-de-tres-e-aplicacoes/
 - Frações como Porcentagem, parte 2: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/t2b4k2gc56ows.pdf
 - Porcentagem (achar o total, exemplo 6): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/cfea7ykbmvscc.pdf
+- Introdução à Porcentagem, 7º ano (parte, total e porcentagens multiplicadas; consulta em 28/12/2026): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/5h3krwas7mo0o.pdf
 - Introdução à Porcentagem (voltar ao valor de antes): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/ddyecs8bh1s8w.pdf
 
 **Módulo 4**

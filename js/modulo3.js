@@ -374,9 +374,32 @@ const Mod3 = (() => {
     const t = tipo === 'total' ? `${p}% de um número é ${fmt(A)}. Qual é o número?` : pick([`Já foram digitalizados ${fmt(A)} processos, o que representa ${p}% do total. Quantos processos existem ao todo?`, `Em uma cidade, ${fmt(A)} alunos usam o transporte escolar, ou seja, ${p}% dos alunos. Quantos alunos há ao todo?`]);
     return {
       enunciado: prob(t), resposta: { r: T }, mostrar: fmt(T), falado: 'valor total',
-      passos: [`${fmt(A)} é a <b>parte</b>, e a pergunta quer o total, que é 100%`, `${dec(p)} × total = ${fmt(A)}. Então divida: total = ${fmt(A)} ÷ ${dec(p)} = ${b(fmt(T))}`, `Outro jeito: ache 1% e multiplique por 100. ${fmt(A)} ÷ ${p} = ${fmt(limpa(A / p))}; vezes 100 = ${fmt(T)} ✓`],
+      passos: [`${fmt(A)} é a <b>parte</b>, e a pergunta quer o total, que é 100%`, `${dec(p)} × total = ${fmt(A)}. O ${dec(p)} está multiplicando, então passa dividindo: total = ${fmt(A)} ÷ ${dec(p)} = ${b(fmt(T))}`, `Outro jeito: ache 1% e multiplique por 100. ${fmt(A)} ÷ ${p} = ${fmt(limpa(A / p))}; vezes 100 = ${fmt(T)} ✓`],
       quase: v => igual(v.r, limpa(p * A / 100)) ? `Você calculou ${p}% da parte, mas ela já é os ${p}%` : ''
     };
+  }
+
+  // ----- aula de porcentagem: conta comentada, desenhos e recurso interativo -----
+  const conta = l => `<ol class="pas">${l.map(([e, p]) => `<li><span class="expr">${e}</span><span class="por">${p}</span></li>`).join('')}</ol>`;
+  const cem = p => `<div class="cem" role="img" aria-label="100 quadradinhos, ${p} pintados">${'<i class="on"></i>'.repeat(p)}${'<i></i>'.repeat(100 - p)}</div>`;
+  const barra = (n, v, fala) => `<div class="dez" role="img" aria-label="${fala}">${Array.from({ length: 10 }, (_, i) => `<i${i < n ? ' class="on"' : ''}>${v}</i>`).join('')}</div>`;
+  function mudaPct(el) {
+    let n = 3, V = 40;
+    const desenha = foco => {
+      const p = n * 10, A = n * V / 10, d = n === 10 ? '1' : `0,${n}0`;
+      el.innerHTML = `<h2>Mude a porcentagem e veja</h2><p>Cada quadro é um grupo com 10% da turma. Troque os valores e compare as três contas.</p>
+        <div class="chips" role="group" aria-label="Tamanho da turma">${[40, 80, 200].map(x => `<button type="button" data-k="v${x}" aria-pressed="${x === V}">${x} alunos</button>`).join('')}</div>
+        <div class="acts mov"><button type="button" data-k="menos"${n === 1 ? ' disabled' : ''}>− 10%</button><button type="button" data-k="mais"${n === 10 ? ' disabled' : ''}>+ 10%</button></div>
+        ${barra(n, V / 10, `${n} de 10 grupos pintados`)}
+        <div class="msg3" role="status"><b>${p}% de ${V} alunos = ${A} alunos</b><br>Falta a parte: ${d} × ${V} = <b>${A}</b><br>Falta a porcentagem: ${A} ÷ ${V} = ${d} = <b>${p}%</b><br>Falta o total: ${A} ÷ ${d} = <b>${V}</b></div>`;
+      el.querySelectorAll('[data-k]').forEach(x => x.onclick = () => {
+        const k = x.dataset.k;
+        if (k === 'mais') n++; else if (k === 'menos') n--; else V = +k.slice(1);
+        desenha(k);
+      });
+      if (foco) (el.querySelector(`[data-k="${foco}"]:not([disabled])`) || el.querySelector('.mov button:not([disabled])')).focus({ preventScroll: true });
+    };
+    desenha();
   }
 
   // ================= AUMENTOS E DESCONTOS =================
@@ -498,11 +521,60 @@ const Mod3 = (() => {
       <div class="regra">Não compare as grandezas entre si, como impressoras com páginas. A comparação é sempre com a coluna do <b>x</b>.</div>`
     },
     {
-      id: 'porcentagem', nome: 'Porcentagem', gerar: n => porcentagem(n),
-      texto: `<p><b>Por cento</b> quer dizer “em cada 100”: 35% = ${fr(35, 100)} = 0,35. Quase toda questão é uma destas três:</p>
-      <ul><li><b>Achar a parte:</b> 35% de 200 = 0,35 × 200 = 70.</li><li><b>Achar a porcentagem:</b> 70 é quanto de 200? 70 ÷ 200 = 0,35 = 35%.</li><li><b>Achar o total:</b> 70 é 35% de quanto? 70 ÷ 0,35 = 200.</li></ul>
-      <p><b>De cabeça:</b> 10% é dividir por 10. A partir dele você monta o resto: 5% é a metade, 20% é o dobro e 35% é 10% + 10% + 10% + 5%.</p>
-      <div class="regra">Porcentagem de porcentagem se <b>multiplica</b>: 20% de 50% = 0,20 × 0,50 = 0,10 = 10%.</div>`
+      id: 'porcentagem', nome: 'Porcentagem', gerar: n => porcentagem(n), extra: mudaPct,
+      // os três primeiros exemplos seguem a ordem da aula
+      exemplo: k => k < 3 ? porcentagem(k ? 2 : 1, ['de', 'qual', 'total'][k]) : porcentagem(2),
+      texto: `<div class="aula"><h3>Comece aqui: o que é 30%?</h3>
+      <p><b>Por cento</b> quer dizer <b>em cada 100</b>. Então 30% são 30 em cada 100. Veja 100 quadradinhos, com 30 pintados:</p>
+      ${cem(30)}
+      <p>O <b>100%</b> é tudo: os 100 quadradinhos. <b>50%</b> é a metade deles.</p>
+
+      <h3>Como escrever 30% para fazer conta</h3>
+      <p>O sinal % é um jeito curto de dizer “dividido por 100”. Para dividir por 100, ande a vírgula duas casas para a esquerda:</p>
+      <table><tr><th>porcentagem</th><th>divisão</th><th>decimal</th></tr><tr><td>30%</td><td>30 ÷ 100</td><td>0,30</td></tr><tr><td>5%</td><td>5 ÷ 100</td><td>0,05</td></tr><tr><td>100%</td><td>100 ÷ 100</td><td>1</td></tr></table>
+      <p>O zero no fim não muda o valor: 0,30 é o mesmo que 0,3. Já o zero depois da vírgula muda: 5% é <b>0,05</b>. Se você escrever 0,5, estará usando 50%.</p>
+
+      <h3>Um exemplo para a aula toda</h3>
+      <p>Uma turma tem <b>40 alunos</b>, e <b>30%</b> deles vão de ônibus. São <b>12 alunos</b>. Vamos dividir a turma em 10 grupos iguais. Cada grupo tem 4 alunos e vale 10% da turma:</p>
+      ${barra(3, 4, 'Turma de 40 alunos em 10 grupos de 4; 3 grupos pintados são 30%, ou 12 alunos')}
+      <p>Há três números nessa história:</p>
+      <ul><li>o <b>total</b>: 40 alunos, a turma inteira (100%);</li><li>a <b>porcentagem</b>: 30%;</li><li>a <b>parte</b>: 12 alunos, os que vão de ônibus.</li></ul>
+      <p>As questões costumam dar dois desses números e pedir o terceiro. Por isso são três tipos de pergunta.</p>
+
+      <h3>1. Falta a parte</h3>
+      <p>“A turma tem 40 alunos e 30% vão de ônibus. Quantos vão de ônibus?”</p>
+      ${conta([['30% de 40', 'o que a pergunta quer'], ['0,30 × 40', 'escrevi 30% em decimal; o “de” vira vezes'], [b('12 alunos'), 'são os 3 grupos pintados: 4 + 4 + 4']])}
+
+      <h3>2. Falta a porcentagem</h3>
+      <p>“De 40 alunos, 12 vão de ônibus. Qual é a porcentagem?”</p>
+      ${conta([['12 ÷ 40', 'a parte dividida pelo total'], ['0,30', 'o resultado sai em decimal'], ['0,30 × 100', 'para voltar à porcentagem, multiplique por 100'], [b('30%'), '12 alunos são 30% da turma']])}
+      <p>Quem vem depois de “de” costuma ser o total: 12 <b>de 40</b>. É por ele que você divide.</p>
+
+      <h3>3. Falta o total</h3>
+      <p>“12 alunos vão de ônibus, e eles são 30% da turma. Quantos alunos a turma tem?”</p>
+      ${conta([['0,30 × total = 12', 'é a conta do tipo 1, mas sem saber o total'], ['total = 12 ÷ 0,30', 'o 0,30 está multiplicando, então passa dividindo'], [b('40 alunos'), 'a turma inteira']])}
+      <p>Também dá para pensar pelos grupos: 30% são 12 alunos, então 10% são 4 (12 ÷ 3). A turma inteira são 10 grupos: 10 × 4 = 40.</p>
+      <p>Para dividir por 0,30, ande a vírgula duas casas nos dois números: 12 ÷ 0,30 é o mesmo que 1.200 ÷ 30 = 40.</p>
+
+      <h3>Como saber qual é o tipo</h3>
+      <p>Procure o que a questão <b>não</b> informou:</p>
+      <table><tr><th>falta</th><th>conta</th><th>na turma</th></tr><tr><td>a parte</td><td>porcentagem × total</td><td>0,30 × 40 = 12</td></tr><tr><td>a porcentagem</td><td>parte ÷ total</td><td>12 ÷ 40 = 0,30</td></tr><tr><td>o total</td><td>parte ÷ porcentagem</td><td>12 ÷ 0,30 = 40</td></tr></table>
+      <p>Nessas contas, a porcentagem entra sempre em decimal.</p>
+
+      <h3>De cabeça, a partir dos 10%</h3>
+      <p>Para achar 10%, basta dividir por 10. Com esse valor você monta os outros. Quanto é 35% de 200?</p>
+      ${conta([['10% de 200 = 20', '200 ÷ 10'], ['30% de 200 = 60', '30% são três vezes 10%: 3 × 20'], ['5% de 200 = 10', '5% é a metade de 10%: 20 ÷ 2'], [b('35% de 200 = 70'), 'juntei 30% e 5%: 60 + 10']])}
+
+      <h3>Quando a pergunta quer o resto</h3>
+      <p>“30% dos 40 alunos vão de ônibus. Quantos <b>não</b> vão?” O total é 100%, então o resto é 100% − 30% = <b>70%</b>. Agora é o tipo 1: 0,70 × 40 = <b>28 alunos</b>.</p>
+
+      <h3>Porcentagem de outra porcentagem</h3>
+      <p>“Em uma empresa, 50% dos funcionários são mulheres. Dessas mulheres, 20% são chefes. As mulheres chefes são quantos por cento da empresa?”</p>
+      <p>Imagine que a empresa tem 100 funcionários:</p>
+      ${conta([['50% de 100 = 50', 'são 50 mulheres'], ['20% de 50 = 10', 'os 20% são só das mulheres, não da empresa toda'], [b('10 em 100 = 10%'), 'as mulheres chefes são 10% da empresa']])}
+      <p>O caminho direto é multiplicar as duas: 0,20 × 0,50 = 0,10 = 10%. Não some 20% com 50%, porque cada porcentagem foi tirada de um total diferente.</p>
+
+      <div class="regra"><b>Em resumo:</b> descubra quem é o total, quem é a parte e o que falta. Para achar a parte, multiplique. Para achar a porcentagem, divida a parte pelo total. Para achar o total, divida a parte pela porcentagem em decimal.</div></div>`
     },
     {
       id: 'variacao', nome: 'Aumentos e descontos', gerar: n => variacao(n), n: 8,
@@ -529,7 +601,7 @@ const Mod3 = (() => {
     divprop: ['Portal da OBMEP (IMPA): Proporção e Conceitos Relacionados (exercícios)', 'Números Diretamente e Inversamente Proporcionais', 'Secretaria de Educação do Pará: Caderno do Estudante (3º ano do Ensino Médio)'],
     regra3: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
     composta: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
-    porcentagem: ['Portal da OBMEP (IMPA): Frações como Porcentagem', 'Porcentagem'],
+    porcentagem: ['Portal da OBMEP (IMPA): Frações como Porcentagem', 'Porcentagem', 'Introdução à Porcentagem'],
     variacao: ['Portal da OBMEP (IMPA): Frações como Porcentagem', 'Introdução à Porcentagem'],
     sucessivos: ['Portal da OBMEP (IMPA): Frações como Porcentagem']
   };
