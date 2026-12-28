@@ -311,14 +311,24 @@ const Mod2 = (() => {
 
   // ================= FRAÇÕES =================
   const irred = (maxD, minD = 2) => sorteia(() => { const d = rnd(minD, maxD); return [rnd(1, d - 1), d]; }, ([n, d]) => mdc(n, d) === 1);
+  // troca n/d por uma fração igual com K embaixo, mostrando por quanto se multiplica
+  const passoTroca = (n, d, K) => K === d ? `${fr(n, d)} já tem o ${K} embaixo: fica como está`
+    : `Troque ${fr(n, d)}. Para o ${d} virar ${K}, multiplique por ${K / d}. Faça o mesmo em cima:<br>${fr(`${n} × ${K / d}`, `${d} × ${K / d}`)} = ${b(fr(n * K / d, K))}`;
   function passosSoma(n1, d1, op, n2, d2) {
-    const K = mmc(d1, d2), a = n1 * K / d1, c = n2 * K / d2, r = op === '+' ? a + c : a - c, p = [];
-    if (d1 === d2) p.push(`Os denominadores são iguais: repita o ${d1} e faça a conta só em cima`);
+    const K = mmc(d1, d2), a = n1 * K / d1, c = n2 * K / d2, mais = op === '+', r = mais ? a + c : a - c, p = [], verbo = mais ? 'somar' : 'subtrair';
+    // desenho só quando cabe: frações menores que 1 e até 12 fatias
+    const desenha = K <= 12 && n1 < d1 && n2 < d2, leg = (n, d) => `Pizza em ${d} fatias iguais, ${n} pintada${n === 1 ? '' : 's'}`;
+    const par = (x, dx, y, dy) => desenha ? pizzas([pizza(x, dx, fr(x, dx)), pizza(0, dy, fr(y, dy), leg(y, dy), y)], [op]) : '';
+    if (d1 === d2) p.push(`Os números de baixo são iguais: as partes têm o mesmo tamanho, e já dá para ${verbo}${par(a, K, c, K)}`);
     else {
-      p.push(`Denominadores diferentes: ache o MMC de ${d1} e ${d2}, que é ${K}`);
-      p.push(`Troque cada fração por uma equivalente com ${K} embaixo (divida pelo de baixo, multiplique pelo de cima): ${fr(n1, d1)} = ${fr(a, K)} e ${fr(n2, d2)} = ${fr(c, K)}`);
+      p.push(`Os números de baixo são diferentes (${d1} e ${d2}): as partes têm tamanhos diferentes, e ainda não dá para ${verbo}${par(n1, d1, n2, d2)}`,
+        `Ache um número que sirva para os dois: o menor que está na tabuada do ${d1} e na do ${d2}. É o ${b(K)} (o MMC)`,
+        passoTroca(n1, d1, K), passoTroca(n2, d2, K) + par(a, K, c, K));
     }
-    p.push(`${op === '+' ? 'Some' : 'Subtraia'} os numeradores: ${a} ${op} ${c} = ${r} → ${fr(r, K)}`, passoSimplifica(r, K));
+    const fim = !desenha ? '' : !mais ? pizzas([pizza(r, K, fr(r, K))])
+      : r <= K ? pizzas([pizza(a, K, fr(r, K), leg(r, K), c)])
+        : pizzas([pizza(a, K, '1 inteira', leg(K, K), K - a), pizza(0, K, fr(r - K, K), leg(r - K, K), r - K)], ['+']);
+    p.push(`${d1 === d2 ? '' : 'Agora as partes são iguais. '}${mais ? 'Some' : 'Subtraia'} só os números de cima: ${a} ${op} ${c} = ${r}. O ${K} de baixo não muda: ${b(fr(r, K))}${fim}`, passoSimplifica(r, K));
     return p;
   }
   function passosMult(n1, d1, n2, d2) {
@@ -342,7 +352,7 @@ const Mod2 = (() => {
       const K = mmc(x[1], y[1]), a = x[0] * K / x[1], c = y[0] * K / y[1], g = a > c ? x : y;
       return {
         enunciado: `Qual é a maior: ${fr(...x)} ou ${fr(...y)}?`, campos: [{ chave: 'r', opcoes: [{ v: 1, t: x.join('/') }, { v: 2, t: y.join('/') }] }], resposta: { r: a > c ? 1 : 2 }, mostrar: fr(...g),
-        passos: [`Para comparar, deixe os denominadores iguais. MMC de ${x[1]} e ${y[1]} = ${K}`, `${fr(...x)} = ${fr(a, K)} e ${fr(...y)} = ${fr(c, K)}`, `Com o mesmo denominador, ganha o maior numerador: ${Math.max(a, c)} é maior que ${Math.min(a, c)}. A maior é ${b(fr(...g))}`],
+        passos: [`Para comparar, as partes precisam ter o mesmo tamanho. Ache o menor número que está na tabuada do ${x[1]} e na do ${y[1]}: é o ${b(K)} (o MMC)`, passoTroca(...x, K), passoTroca(...y, K), `Com o mesmo denominador, ganha o maior numerador: ${Math.max(a, c)} é maior que ${Math.min(a, c)}. A maior é ${b(fr(...g))}`],
         falado: `a maior entre ${x.join(' sobre ')} e ${y.join(' sobre ')}`
       };
     }
@@ -500,7 +510,9 @@ const Mod2 = (() => {
       ${pizzas([pizza(1, 2, fr(1, 2)), pizza(0, 3, fr(1, 3), 'Pizza em 3 fatias iguais, 1 pintada', 1)], ['+'])}
       <p>Não dá para contar 1 fatia grande com 1 menor. Corte as duas pizzas em fatias iguais. O MMC de 2 e 3 é 6, então serão 6 fatias:</p>
       ${pizzas([pizza(3, 6, fr(3, 6)), pizza(0, 6, fr(2, 6), 'Pizza em 6 fatias iguais, 2 pintadas', 2), pizza(3, 6, fr(5, 6), 'Pizza em 6 fatias iguais, 5 pintadas', 2)], ['+', '='])}
-      <p>A metade virou 3 fatias e o terço virou 2. São 3 + 2 = <b>5 fatias de 6</b>.</p>
+      <p>De onde vieram o 3 e o 2? Multiplique em cima e embaixo pelo mesmo número:</p>
+      <ul><li>Para o 2 virar 6, multiplique por 3: ${fr('1 × 3', '2 × 3')} = ${fr(3, 6)}.</li><li>Para o 3 virar 6, multiplique por 2: ${fr('1 × 2', '3 × 2')} = ${fr(2, 6)}.</li></ul>
+      <p>Agora some só em cima: 3 + 2 = 5. O 6 não muda: <b>5 fatias de 6</b>.</p>
       <div class="regra"><b>Erro clássico:</b> somar embaixo. ${fr(1, 2)} + ${fr(1, 3)} <b>não</b> é ${fr(2, 5)}, que é até menor que ${fr(1, 2)}.</div>
 
       <h3>Multiplicar</h3>
