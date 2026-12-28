@@ -250,7 +250,7 @@ mark:has(.fr){display:inline-block}
 @media(max-width:350px){.texto table{font-size:14px}.texto th,.texto td{padding:6px 5px}}
 
 /* Aulas passo a passo do Módulo 5: conta comentada, caixas de balas e quadrado da soma */
-.aula h3{margin:20px 0 6px}
+.texto h3{margin:20px 0 6px}
 .quad .meio{fill:var(--difbg)}
 .texto ol.pas{list-style:none;padding:0;margin:10px 0 14px;border-left:3px solid var(--line)}
 .pas li{padding:5px 0 5px 14px}
@@ -283,3 +283,24 @@ mark:has(.fr){display:inline-block}
 .cem .on,.dez .on{background:var(--acc);color:var(--onacc)}
 @media(max-width:480px){.texto .aula table{font-size:14px;width:100%}.texto .aula th,.texto .aula td{padding:6px 5px}}
 @media(max-width:360px){.texto .aula table{font-size:12px}.texto .aula th,.texto .aula td{padding:6px 3px}.dez{gap:2px}.dez i{font-size:14px}}
+/* Aberturas das aulas: bolinhas em grupos, blocos com legenda e reta numérica */
+.cem.lad i{height:23px}
+.pts,.blc{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
+.pts span{display:inline-flex;flex-wrap:wrap;padding:6px;margin:0 8px 8px 0;border:2px solid var(--line);border-radius:10px}
+.pts i{width:18px;height:18px;margin:3px;border-radius:50%;background:var(--acc)}
+.pts .o{background:var(--dif)}
+.blc>span{display:inline-flex;flex-direction:column;align-items:center;padding:8px 12px;margin:0 8px 8px 0;border-radius:10px;background:var(--mark);text-align:center;line-height:1.25}
+.blc>span>b{font-size:20px}
+.blc>span>small{font-size:13px;color:var(--ink)}
+.blc em{margin:0 8px 8px 0;font-style:normal;font-weight:800;font-size:20px;color:var(--soft)}
+.reta{display:block;width:100%;max-width:420px;margin:10px 0}
+/* Pizzas das frações */
+.pzs{display:flex;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
+.pz{display:inline-flex;flex-direction:column;align-items:center;margin:0 10px 8px 0;text-align:center}
+.pz svg{width:112px;height:112px}
+.pz path,.pz circle{fill:var(--mark);stroke:var(--sup);stroke-width:2.5;stroke-linejoin:round}
+.pz .on{fill:var(--acc)}.pz .on2{fill:var(--dif)}
+.pz b{margin-top:4px}
+.pzs em{margin:0 10px 8px 0;font-style:normal;font-weight:800;font-size:24px;color:var(--soft)}
+@media(max-width:480px){.pz svg{width:72px;height:72px}.pz,.pzs em{margin-right:5px}.pz b{font-size:14px;max-width:84px}.pzs em{font-size:20px}}
+@media(max-width:380px){.pz svg{width:58px;height:58px}.pz,.pzs em{margin-right:4px}.pz b{max-width:72px}}

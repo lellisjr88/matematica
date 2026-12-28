@@ -3,6 +3,7 @@
 'use strict';
 const Mod4 = (() => {
   const { rnd, pick, fmt, igual } = typeof M !== 'undefined' ? M : require('./motor.js');
+  const { abre, pontos, blocos, faixa, malha } = (typeof M !== 'undefined' ? M : require('./motor.js')).aula;
   const b = x => `<b>${x}</b>`;
 
   // ================= AJUDANTES =================
@@ -382,35 +383,44 @@ const Mod4 = (() => {
   const TOPICOS = [
     {
       id: 'potencias', nome: 'Potências', gerar: n => potencias(n),
-      texto: `<p><b>Potência</b> é uma multiplicação de números iguais. Em ${pw(2, 5)}, a <b>base</b> é 2 e o <b>expoente</b> é 5: 2 × 2 × 2 × 2 × 2 = 32.</p>
+      texto: `${abre(`Uma <b>potência</b> responde: <b>quanto dá multiplicar o mesmo número várias vezes?</b>`, `Dobre uma folha de papel ao meio: ficam 2 camadas. A cada nova dobra, as camadas dobram. Quantas são depois de 5 dobras?`, blocos([['2', '1 dobra'], ['4', '2 dobras'], ['8', '3 dobras'], ['16', '4 dobras'], ['32', '5 dobras']], '→', '2, 4, 8, 16 e 32 camadas'), `${pw(2, 5)} = 32`, `O 5 pequeno diz quantas vezes o 2 aparece na multiplicação.`)}
+      <h3>Os nomes</h3>
+      <p>Em ${pw(2, 5)}, a <b>base</b> é 2 e o <b>expoente</b> é 5: 2 × 2 × 2 × 2 × 2 = 32.</p>
       <ul><li>Expoente 1: fica a própria base. ${pw(7, 1)} = 7.</li><li>Expoente 0: dá sempre 1, se a base não for zero. ${pw(7, 0)} = 1.</li><li>Base 10: o expoente é o número de zeros. ${pw(10, 4)} = 10.000.</li></ul>
       <p><b>Base negativa:</b> com expoente par, o resultado é positivo; com expoente ímpar, negativo. ${pw('(−2)', 4)} = 16 e ${pw('(−2)', 3)} = −8.</p>
       <div class="regra">O parêntese muda tudo: ${pw('(−3)', 2)} = <b>9</b>, mas −${pw(3, 2)} = <b>−9</b>. Sem parêntese, o expoente não pega o sinal.</div>`
     },
     {
       id: 'propriedades', nome: 'Propriedades', gerar: n => propriedades(n), dica: 'Descubra o número que fica no lugar do “?”.',
-      texto: `<p>As propriedades evitam contas grandes. Elas nascem da própria definição: ${pw(2, 3)} × ${pw(2, 2)} é (2 × 2 × 2) × (2 × 2), ou seja, cinco vezes o 2.</p>
+      texto: `${abre(`As <b>propriedades</b> respondem: <b>dá para juntar potências sem calcular cada uma?</b>`, `Você dobrou uma folha 3 vezes e depois mais 2 vezes. Cada dobra multiplica as camadas por 2:`, blocos([['2 × 2 × 2', '3 dobras'], ['2 × 2', 'mais 2 dobras']], '×', '2 vezes 2 vezes 2, vezes 2 vezes 2'), `${pw(2, 3)} × ${pw(2, 2)} = ${pw(2, 5)}`, `Foram 3 + 2 = 5 dobras: o 2 aparece cinco vezes. Por isso os expoentes se somam.`)}
+      <h3>As três regras</h3>
       <ul><li><b>Multiplicação, mesma base:</b> some os expoentes. ${pw(5, 3)} × ${pw(5, 4)} = ${pw(5, 7)}</li><li><b>Divisão, mesma base:</b> subtraia. ${pw(5, 9)} ÷ ${pw(5, 4)} = ${pw(5, 5)}</li><li><b>Potência de potência:</b> multiplique. ${pw(`(${pw(5, 3)})`, 2)} = ${pw(5, 6)}</li></ul>
       <p><b>Bases diferentes?</b> Tente escrever tudo na mesma base: ${pw(8, 2)} × ${pw(4, 3)} = ${pw(2, 6)} × ${pw(2, 6)} = ${pw(2, 12)}.</p>
       <div class="regra">Na <b>soma</b> não há regra de expoente. ${pw(2, 10)} + ${pw(2, 10)} são dois iguais: 2 × ${pw(2, 10)} = ${pw(2, 11)}, e não ${pw(2, 20)}.</div>`
     },
     {
       id: 'expnegativo', nome: 'Expoente negativo', gerar: n => expneg(n),
-      texto: `<p>Expoente negativo significa <b>inverter a base</b>, que não pode ser zero. Depois disso, o expoente fica positivo.</p>
+      texto: `${abre(`Se o expoente positivo multiplica, o <b>expoente negativo</b> faz a pergunta contrária: <b>quanto fica depois de dividir várias vezes?</b>`, `Uma fita de 1 metro foi cortada ao meio 3 vezes, ficando sempre com uma das metades. Que parte da fita restou?`, faixa(1, 8, '', 'Fita dividida em 8 partes, 1 pintada'), `${pw(2, -3)} = ${fr(1, 8)}`, `Primeiro restou metade, depois um quarto, depois um oitavo. Dividir por 2 três vezes é o mesmo que dividir por ${pw(2, 3)}, que é 8.`)}
+      <h3>A regra</h3>
+      <p><b>Inverta a base</b>, que não pode ser zero. Depois disso, o expoente fica positivo.</p>
       <ul><li>${pw(2, -3)} = ${fr(1, pw(2, 3))} = ${fr(1, 8)}</li><li>${pw(`(${fr(2, 3)})`, -2)} = ${pw(`(${fr(3, 2)})`, 2)} = ${fr(9, 4)}</li><li>${pw(10, -3)} = ${fr(1, '1.000')} = 0,001</li></ul>
       <p><b>Por que é assim?</b> Desça a escada: ${pw(2, 2)} = 4, ${pw(2, 1)} = 2, ${pw(2, 0)} = 1. A cada degrau, divide por 2. Continuando: ${pw(2, -1)} = ${fr(1, 2)} e ${pw(2, -2)} = ${fr(1, 4)}.</p>
       <div class="regra">O expoente negativo <b>não</b> deixa o resultado negativo: ${pw(2, -3)} é ${fr(1, 8)}, e não −8.</div>`
     },
     {
       id: 'cientifica', nome: 'Notação científica', gerar: n => cientifica(n), n: 8, extra: virgula,
-      texto: `<p>Serve para escrever números muito grandes ou muito pequenos. O formato é sempre <b>um número de 1 até menos de 10</b>, vezes uma potência de 10.</p>
+      texto: `${abre(`A <b>notação científica</b> responde: <b>como escrever um número enorme ou minúsculo sem encher a linha de zeros?</b>`, `A Terra fica a cerca de 150 milhões de quilômetros do Sol. Ande com a vírgula para a esquerda até sobrar um só algarismo, diferente de zero, na frente dela: são 8 casas.`, blocos([['150.000.000', 'com todos os zeros'], ['1,5', 'a vírgula andou 8 casas']], '→', '150 milhões vira 1,5 com a vírgula andando 8 casas'), `150.000.000 = ${cient(1.5, 8)}`, `O expoente 8 guarda quantas casas a vírgula andou.`)}
+      <h3>O formato</h3>
+      <p>O formato é sempre <b>um número de 1 até menos de 10</b>, vezes uma potência de 10.</p>
       <ul><li>4.500.000 = ${cient(4.5, 6)}: a vírgula andou 6 casas para a esquerda.</li><li>0,00032 = ${cient(3.2, -4)}: a vírgula andou 4 casas para a direita.</li></ul>
       <p><b>Para multiplicar,</b> junte os números da frente e some os expoentes: (${cient(3, 5)}) × (${cient(2, 4)}) = ${cient(6, 9)}. <b>Para somar,</b> deixe antes os expoentes iguais.</p>
       <div class="regra">Se a conta der ${cient(12, 9)}, ainda não acabou: 12 passou de 10. O certo é ${cient(1.2, 10)}.</div>`
     },
     {
       id: 'raizes', nome: 'Raízes', gerar: n => raizes(n),
-      texto: `<p>A raiz desfaz a potência. ${rz(49)} = 7 porque ${pw(7, 2)} = 49. E ${rz(8, 3)} = 2 porque ${pw(2, 3)} = 8. O número pequeno é o <b>índice</b>; na raiz quadrada ele é 2 e não se escreve.</p>
+      texto: `${abre(`A <b>raiz quadrada</b> é uma pergunta: <b>que número, vezes ele mesmo, dá esse valor?</b>`, `Um piso quadrado tem 49 ladrilhos iguais. Quantos ladrilhos há em cada lado?`, malha(7, 'Quadrado com 7 fileiras de 7 ladrilhos'), `${rz(49)} = 7`, `São 7 fileiras de 7, porque 7 × 7 = 49.`)}
+      <h3>A raiz desfaz a potência</h3>
+      <p>${rz(49)} = 7 porque ${pw(7, 2)} = 49. E ${rz(8, 3)} = 2 porque ${pw(2, 3)} = 8. O número pequeno é o <b>índice</b>; na raiz quadrada ele é 2 e não se escreve.</p>
       <p><b>E o −7?</b> É verdade que (−7) × (−7) também dá 49, mas o símbolo ${rz(49)} indica só a raiz positiva: 7. As duas respostas, 7 e −7, aparecem quando a pergunta é uma equação, como x<sup>2</sup> = 49.</p>
       <p><b>Raiz de cabeça:</b> ${rz('1.764')}.</p>
       <ol><li>${pw(40, 2)} = 1.600 e ${pw(50, 2)} = 2.500: está entre 40 e 50.</li><li>Termina em 4, então a raiz acaba em 2 ou 8: 42 ou 48.</li><li>${pw(45, 2)} = 2.025, que é maior que 1.764. Logo, é <b>42</b>.</li></ol>
@@ -419,7 +429,8 @@ const Mod4 = (() => {
     },
     {
       id: 'simplificar', nome: 'Simplificar radicais', gerar: n => simplificar(n), n: 8, dica: 'Deixe dentro da raiz o menor número possível.', extra: pares,
-      texto: `<p>Quando a raiz não é exata, dá para tirar uma parte dela. Veja ${rz(72)}:</p>
+      texto: `${abre(`<b>Simplificar</b> uma raiz é perguntar: <b>que parte dela já dá para calcular?</b>`, `Um terreno quadrado tem 72 m². O lado é ${rz(72)}, que não é exata. Mas dentro do 72 há um 36, e a raiz de 36 é 6:`, blocos([['36', 'sai como 6'], ['2', 'fica na raiz']], '×', '36 vezes 2: o 36 sai como 6 e o 2 fica'), `${rz(72)} = ${rz('36 × 2')} = ${cr(6, 2)}`)}
+      <h3>Como achar a parte que sai</h3>
       <ol><li><b>Fatore:</b> 72 = 2 × 2 × 2 × 3 × 3.</li><li><b>Junte em pares:</b> (2 × 2) × (3 × 3) × 2.</li><li><b>De cada par sai um:</b> 2 × 3 = 6. O 2 sem par fica dentro.</li></ol>
       <p>Resultado: ${rz(72)} = <b>${cr(6, 2)}</b>. Na raiz cúbica, em vez de pares, forme <b>trios</b>.</p>
       <p><b>O caminho de volta:</b> para entrar na raiz, o número entra ao quadrado. ${cr(3, 5)} = ${rz('9 × 5')} = ${rz(45)}.</p>
@@ -427,22 +438,28 @@ const Mod4 = (() => {
     },
     {
       id: 'opradicais', nome: 'Contas com radicais', gerar: n => opradicais(n), n: 8,
-      texto: `<p><b>Somar e subtrair:</b> só com raízes iguais. ${cr(3, 2)} + ${cr(5, 2)} = ${cr(8, 2)}, como 3 laranjas + 5 laranjas.</p>
+      texto: `${abre(`Em contas com radicais, comece perguntando: <b>as raízes são iguais?</b>`, `Você tem 3 varetas de ${rz(2)} metros e mais 5 varetas do mesmo tamanho. Quantos metros dão, uma na ponta da outra?`, blocos([[cr(3, 2), '3 varetas'], [cr(5, 2), '5 varetas']], '+', '3 varetas mais 5 varetas de raiz de 2 metros'), `${cr(3, 2)} + ${cr(5, 2)} = ${cr(8, 2)}`, `São 8 varetas iguais. A raiz funciona como o nome da coisa contada, como 3 laranjas + 5 laranjas.`)}
+      <h3>Somar e subtrair</h3>
+      <p>Só junte raízes iguais.</p>
       <p>Se forem diferentes, <b>simplifique antes</b>: ${rz(12)} + ${rz(27)} = ${cr(2, 3)} + ${cr(3, 3)} = <b>${cr(5, 3)}</b>.</p>
-      <p><b>Multiplicar e dividir:</b> com o mesmo índice, faça direto a conta de dentro. ${rz(2)} × ${rz(18)} = ${rz(36)} = 6.</p>
+      <h3>Multiplicar e dividir</h3>
+      <p>Com o mesmo índice, faça direto a conta de dentro. ${rz(2)} × ${rz(18)} = ${rz(36)} = 6.</p>
       <ul><li>Raiz vezes ela mesma: ${rz(5)} × ${rz(5)} = 5.</li><li>Soma vezes diferença: (${rz(7)} + ${rz(3)}) × (${rz(7)} − ${rz(3)}) = 7 − 3 = 4.</li></ul>
       <div class="regra">${rz(9)} + ${rz(16)} = 3 + 4 = <b>7</b>, mas ${rz(25)} = 5. Nunca some o que está dentro das raízes.</div>`
     },
     {
       id: 'expfracionario', nome: 'Expoente fracionário', gerar: n => expfrac(n), n: 8,
-      texto: `<p>É outro jeito de escrever raiz. <b>Em cima</b> fica o expoente; <b>embaixo</b>, o índice.</p>
+      texto: `${abre(`O <b>expoente fracionário</b> é outro jeito de escrever raiz. A pergunta continua: <b>que número, vezes ele mesmo, dá esse valor?</b>`, `Um quadrado tem 25 quadradinhos. Quantos há em cada lado?`, malha(5, 'Quadrado com 5 fileiras de 5'), `${pw(25, '1/2')} = ${rz(25)} = 5`, `Por que ${fr(1, 2)}? Porque ${pw(25, '1/2')} × ${pw(25, '1/2')} soma os expoentes: ${fr(1, 2)} + ${fr(1, 2)} = 1, e volta a ser 25. O número que faz isso é a raiz de 25.`)}
+      <h3>Como ler</h3>
+      <p><b>Em cima</b> fica o expoente; <b>embaixo</b>, o índice.</p>
       <ul><li>${pw(25, '1/2')} = ${rz(25)} = 5</li><li>${pw(8, '2/3')} = ${pw(`(${rz(8, 3)})`, 2)} = ${pw(2, 2)} = 4</li><li>${pw(16, '0,5')}: como 0,5 = ${fr(1, 2)}, é ${rz(16)} = 4</li></ul>
       <p>Faça a <b>raiz primeiro</b>: o número diminui e a conta fica fácil. As propriedades das potências continuam valendo: ${pw(5, '1/2')} × ${pw(5, '1/3')} = ${pw(5, '5/6')}.</p>
       <div class="regra">Para lembrar: pense numa árvore. A <b>raiz</b> fica embaixo, e o índice da raiz também.</div>`
     },
     {
       id: 'racionalizar', nome: 'Racionalização', gerar: n => racionalizar(n), n: 6,
-      texto: `<p>Racionalizar é <b>tirar a raiz do denominador</b>, sem mudar o valor. O truque é multiplicar em cima e embaixo pelo mesmo número.</p>
+      texto: `${abre(`<b>Racionalizar</b> é uma pergunta: <b>como escrever o mesmo valor sem raiz embaixo?</b>`, `Uma fita de 6 metros vai ser cortada em pedaços de ${rz(3)} metros. A conta é ${fr(6, rz(3))}. Dividir por ${rz(3)}, que é 1,732…, dá trabalho. Mas dá para trocar a cara da fração:`, blocos([[fr(6, rz(3)), 'raiz embaixo'], [cr(2, 3), 'mesmo valor']], '=', '6 sobre raiz de 3 é igual a 2 raiz de 3'), `${fr(6, rz(3))} = ${cr(2, 3)}`, `O truque é o das frações iguais: ${fr(1, 2)} e ${fr(2, 4)} valem o mesmo, porque em cima e embaixo foram multiplicados pelo mesmo número.`)}
+      <h3>Como fazer</h3>
       <p><b>Raiz sozinha embaixo:</b> multiplique por ela mesma.</p>
       <p>${fr(6, rz(3))} = ${fr(`6 × ${rz(3)}`, `${rz(3)} × ${rz(3)}`)} = ${fr(cr(6, 3), 3)} = <b>${cr(2, 3)}</b></p>
       <p><b>Soma ou diferença embaixo:</b> multiplique pelo <b>conjugado</b>, que é a mesma expressão com o sinal do meio trocado.</p>
@@ -462,7 +479,7 @@ const Mod4 = (() => {
     opradicais: ['Portal da OBMEP (IMPA): Potenciação', 'Expressões Numéricas (exercícios)'],
     racionalizar: ['Portal da OBMEP (IMPA): Expressões Numéricas (exercícios)', 'Números Complexos, forma algébrica (racionalização)'],
     expfracionario: ['Portal da OBMEP (IMPA): Potenciação'],
-    cientifica: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas', 'Potências de Base 10 e Notação Científica']
+    cientifica: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas', 'Potências de Base 10 e Notação Científica', 'Universidade Federal de Sergipe: Geologia Geral, aula 2 (distância da Terra ao Sol)']
   };
   TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
 

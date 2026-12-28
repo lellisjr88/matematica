@@ -270,4 +270,26 @@ const M = (() => {
 
   return { armar, chave, rnd, pick, embaralhar, fmt, fixo, ler, igual, guarda, registrar, aproveitamento, praticar, exemplo, desafio };
 })();
+/* Peças das aulas: toda aula abre com uma pergunta, uma situação, um desenho e só então a conta */
+M.aula = (() => {
+  const img = (cls, fala, html, st) => `<div class="${cls}" role="img" aria-label="${fala}"${st ? ` style="${st}"` : ''}>${html}</div>`;
+  const abre = (pergunta, situacao, desenho, conta, depois) => `<p>${pergunta}</p><h3>Uma situação</h3><p>${situacao}</p>${desenho || ''}<p class="eq3">${conta}</p>${depois ? `<p>${depois}</p>` : ''}`;
+  // grupos de bolinhas; cada grupo é um número ou [azuis, laranjas]
+  const pontos = (gs, fala) => img('pts', fala, gs.map(g => { const [a, c] = [].concat(g, 0); return `<span>${'<i></i>'.repeat(a)}${'<i class="o"></i>'.repeat(c)}</span>`; }).join(''));
+  // blocos com um valor e uma legenda, ligados por um sinal
+  const blocos = (bs, sinal, fala) => img('blc', fala, bs.map(x => { const [v, l] = [].concat(x, ''); return `<span><b>${v}</b>${l ? `<small>${l}</small>` : ''}</span>`; }).join(sinal ? `<em>${sinal}</em>` : ''));
+  // faixa dividida em partes iguais, com as n primeiras pintadas
+  const faixa = (n, total, v, fala) => img('dez', fala, Array.from({ length: total }, (_, i) => `<i${i < n ? ' class="on"' : ''}>${v || '&nbsp;'}</i>`).join(''), `grid-template-columns:repeat(${total},minmax(0,1fr))`);
+  const malha = (n, fala) => img('cem lad', fala, '<i class="on"></i>'.repeat(n * n), `grid-template-columns:repeat(${n},minmax(0,1fr));width:${n * 26}px`);
+  // pizza em d fatias iguais: as n primeiras pintadas e as m seguintes em laranja; leg vai embaixo
+  const pizza = (n, d, leg, fala, m = 0) => {
+    const pt = k => { const a = 2 * Math.PI * k / d; return `${(50 + 46 * Math.sin(a)).toFixed(2)} ${(50 - 46 * Math.cos(a)).toFixed(2)}`; };
+    const cor = k => k < n ? 'on' : k < n + m ? 'on2' : '';
+    const f = d === 1 ? `<circle cx="50" cy="50" r="46" class="${cor(0)}"/>` : Array.from({ length: d }, (_, k) => `<path d="M50 50L${pt(k)}A46 46 0 0 1 ${pt(k + 1)}Z" class="${cor(k)}"/>`).join('');
+    return `<span class="pz"><svg viewBox="0 0 100 100" role="img" aria-label="${fala || `Pizza em ${d} fatias iguais, ${n} pintada${n === 1 ? '' : 's'}`}">${f}</svg>${leg ? `<b>${leg}</b>` : ''}</span>`;
+  };
+  // pizzas lado a lado, com o sinal entre elas
+  const pizzas = (ps, sinais = []) => `<div class="pzs">${ps.map((x, i) => (i && sinais[i - 1] ? `<em>${sinais[i - 1]}</em>` : '') + x).join('')}</div>`;
+  return { abre, pontos, blocos, faixa, malha, pizza, pizzas };
+})();
 if (typeof module !== 'undefined') module.exports = M; // permite testar no Node

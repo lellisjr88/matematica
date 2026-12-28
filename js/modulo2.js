@@ -3,6 +3,7 @@
 'use strict';
 const Mod2 = (() => {
   const { rnd, pick, fmt } = typeof M !== 'undefined' ? M : require('./motor.js');
+  const { abre, pontos, blocos, faixa, malha, pizza, pizzas } = (typeof M !== 'undefined' ? M : require('./motor.js')).aula;
   const b = x => `<b>${x}</b>`;
 
   // ================= AJUDANTES =================
@@ -149,6 +150,27 @@ const Mod2 = (() => {
       enunciado: `${N} é primo?`, campos: [{ chave: 'r', opcoes: SIM_NAO }], resposta: { r: sim ? 1 : 0 },
       mostrar: sim ? 'Sim' : 'Não', passos: testePrimo(N), falado: `${N} é primo`
     };
+  }
+
+  // Corte a pizza: muda as fatias e quantas foram pegas (modo Aprender)
+  function cortaPizza(el) {
+    let n = 2, d = 4;
+    const desenha = foco => {
+      const [a, c] = n ? simp(n, d) : [0, 1], parte = n === 0 ? 'Nenhuma fatia: a fração vale 0.' : n === d ? 'Todas as fatias: é a pizza inteira, que vale 1.' : a !== n ? `É a mesma quantidade que ${fr(a, c)}, na forma simplificada.` : 'Já está na forma mais simples.';
+      const bt = (k, t, off) => `<button type="button" data-k="${k}"${off ? ' disabled' : ''}>${t}</button>`;
+      el.innerHTML = `<h2>Corte a pizza e veja a fração</h2><p>Mude em quantas fatias iguais a pizza é cortada e quantas você pega.</p>
+        <div class="acts mov">${bt('d-', '− 1 fatia no corte', d === 1)}${bt('d+', '+ 1 fatia no corte', d === 12)}</div>
+        <div class="acts mov">${bt('n-', 'Pegar 1 a menos', n === 0)}${bt('n+', 'Pegar 1 a mais', n === d)}</div>
+        ${pizzas([pizza(n, d, fr(n, d))])}
+        <div class="msg3" role="status">O todo tem <b>${d}</b> fatia${d > 1 ? 's' : ''}; você pegou <b>${n}</b>. ${parte}</div>`;
+      el.querySelectorAll('[data-k]').forEach(x => x.onclick = () => {
+        const k = x.dataset.k;
+        if (k === 'd-') { d--; n = Math.min(n, d); } else if (k === 'd+') d++; else if (k === 'n-') n--; else n++;
+        desenha(k);
+      });
+      if (foco) (el.querySelector(`[data-k="${foco}"]:not([disabled])`) || el.querySelector('[data-k]:not([disabled])')).focus({ preventScroll: true });
+    };
+    desenha();
   }
 
   // Crivo de Eratóstenes clicável (modo Aprender)
@@ -400,7 +422,9 @@ const Mod2 = (() => {
   const TOPICOS = [
     {
       id: 'divisibilidade', nome: 'Divisibilidade', gerar: divisibilidade,
-      texto: `<p>Um número é <b>divisível</b> por outro quando a divisão dá <b>resto zero</b>. Os critérios servem para descobrir isso sem fazer a conta:</p>
+      texto: `${abre(`<b>Divisibilidade</b> é uma pergunta: <b>dá para repartir sem sobrar nada?</b>`, `São 12 balas para 3 crianças. Sobra alguma?`, pontos([4, 4, 4], '12 bolinhas em 3 grupos de 4'), `12 ÷ 3 = 4, resto 0`, `Não sobra, então 12 é <b>divisível</b> por 3. Com 14 balas sobrariam 2, e por isso 14 não é divisível por 3.`)}
+      <h3>Como saber sem fazer a conta</h3>
+      <p>Cada número tem um critério, que é um atalho:</p>
       <table><tr><th>por</th><th>olhe para…</th></tr>
       <tr><td>2</td><td>último algarismo: par</td></tr><tr><td>3</td><td>soma dos algarismos: múltiplo de 3</td></tr>
       <tr><td>4</td><td>dois últimos: 00 ou múltiplo de 4</td></tr><tr><td>5</td><td>último: 0 ou 5</td></tr>
@@ -411,7 +435,9 @@ const Mod2 = (() => {
     },
     {
       id: 'primos', nome: 'Números primos', gerar: primos, extra: crivo,
-      texto: `<p>Um número <b>primo</b> tem exatamente <b>dois divisores</b>: o 1 e ele mesmo. O 7 é primo. O 6 não é, porque também divide por 2 e por 3; ele é <b>composto</b>.</p>
+      texto: `${abre(`Um <b>número primo</b> responde “não” a esta pergunta: <b>dá para arrumar em filas iguais, sem ser uma fila só nem filas de um?</b>`, `Com 6 cadeiras dá para fazer 2 filas de 3. E com 7 cadeiras?`, pontos([3, 3], '6 bolinhas em 2 filas de 3') + pontos([7], '7 bolinhas em uma fila só'), `6 = 2 × 3 &nbsp; e &nbsp; 7 = 1 × 7`, `O 7 só se arruma em uma fila só (ou em 7 filas de 1): ele é <b>primo</b>. O 6 é <b>composto</b>.`)}
+      <h3>A definição</h3>
+      <p>Um primo tem exatamente <b>dois divisores</b>: o 1 e ele mesmo.</p>
       <ul><li>O <b>1 não é primo</b>: só tem um divisor.</li><li>O <b>2 é o único primo par</b>.</li>
       <li>Vale decorar os primeiros: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.</li></ul>
       <p><b>Como testar:</b> divida pelos primos em ordem (2, 3, 5, 7…). Se algum der resto zero, não é primo. Você pode parar quando o primo vezes ele mesmo passar do número.</p>
@@ -419,7 +445,8 @@ const Mod2 = (() => {
     },
     {
       id: 'fatoracao', nome: 'Fatoração', gerar: fatoracao, n: 6, dica: 'Descubra o expoente de cada primo.',
-      texto: `<p><b>Fatorar</b> é escrever o número como multiplicação de primos. Todo número composto tem uma única fatoração.</p>
+      texto: `${abre(`<b>Fatorar</b> é desmontar um número. A pergunta é: <b>de que primos ele é feito?</b>`, `Desmonte o 60: ele é 6 × 10. O 6 é 2 × 3, e o 10 é 2 × 5. Agora só há primos, que não se desmontam mais:`, blocos(['2', '3', '2', '5'], '×', '2 vezes 3 vezes 2 vezes 5'), `60 = 2 × 2 × 3 × 5`, `Por qualquer caminho, as peças são sempre as mesmas: todo número composto tem uma única fatoração.`)}
+      <h3>Um jeito organizado</h3>
       <ol><li>Escreva o número e, ao lado do traço, o menor primo que divide ele.</li><li>Divida e escreva o resultado embaixo.</li><li>Repita até chegar em 1.</li></ol>
       ${tabela(simultanea([60]))}
       <p>Lendo os primos da direita: 60 = 2 × 2 × 3 × 5 = <b>2<sup>2</sup> × 3 × 5</b>. O expoente conta quantas vezes o primo apareceu.</p>
@@ -427,14 +454,17 @@ const Mod2 = (() => {
     },
     {
       id: 'divisores', nome: 'Divisores', gerar: divisores, n: 6,
-      texto: `<p>Os <b>divisores</b> de um número são os que dividem ele com resto zero. Para números pequenos, liste em pares: 12 = 1 × 12 = 2 × 6 = 3 × 4. São 6 divisores: 1, 2, 3, 4, 6 e 12.</p>
-      <p>Para números maiores, dá para <b>contar sem listar</b>:</p>
+      texto: `${abre(`Os <b>divisores</b> respondem: <b>de que tamanho podem ser os grupos para não sobrar ninguém?</b>`, `Uma turma de 12 alunos vai formar equipes iguais. Equipes de 3 dão certo:`, pontos([3, 3, 3, 3], '12 bolinhas em 4 grupos de 3'), `12 = 1 × 12 = 2 × 6 = 3 × 4`, `Os números que aparecem são os divisores de 12: 1, 2, 3, 4, 6 e 12. São 6. Para números pequenos, basta listar em pares assim.`)}
+      <h3>Contar sem listar</h3>
+      <p>Para números maiores, use a fatoração. Quantos divisores tem o 72?</p>
       <ol><li>Fatore: 72 = 2<sup>3</sup> × 3<sup>2</sup>.</li><li>Some 1 a cada expoente: 3 + 1 = 4 e 2 + 1 = 3.</li><li>Multiplique: 4 × 3 = <b>12 divisores</b>.</li></ol>
       <div class="regra">Por que somar 1? Porque o 2 pode aparecer 0, 1, 2 ou 3 vezes no divisor: são 4 escolhas, e não 3.</div>`
     },
     {
       id: 'mmcmdc', nome: 'MMC e MDC', gerar: n => mmcmdc(n), n: 8,
-      texto: `<p><b>MMC</b> é o menor múltiplo comum: o menor número que está na tabuada de todos. <b>MDC</b> é o maior divisor comum: o maior número que divide todos.</p>
+      texto: `${abre(`São duas perguntas. <b>MMC: quando os dois se encontram de novo?</b> <b>MDC: qual é o maior tamanho que serve para os dois?</b>`, `Um ônibus passa a cada 4 minutos e outro, a cada 6. Passaram juntos agora. Daqui a quantos minutos passam juntos de novo?`, blocos(['4', '8', ['12', 'juntos']], '→', 'Primeiro ônibus: 4, 8 e 12 minutos') + blocos(['6', ['12', 'juntos']], '→', 'Segundo ônibus: 6 e 12 minutos'), `MMC de 4 e 6 = 12`, `O <b>MMC</b> é o menor múltiplo comum: o menor número, sem contar o zero, que está na tabuada dos dois.`)}
+      <p>Agora, duas fitas, de 4 m e 6 m, vão ser cortadas em pedaços iguais, os maiores possíveis e sem sobra. Cada pedaço terá 2 m: o <b>MDC</b> de 4 e 6 é <b>2</b>. É o maior divisor comum, o maior número que divide os dois.</p>
+      <h3>Como calcular</h3>
       <p>Os dois saem da <b>fatoração simultânea</b>. Veja com 18 e 24 (em destaque, as linhas em que o primo dividiu os dois):</p>
       ${tabela(simultanea([18, 24]))}
       <ul><li><b>MMC:</b> multiplique <b>todos</b> os primos: 2 × 2 × 2 × 3 × 3 = 72.</li><li><b>MDC:</b> multiplique só os das linhas em <b>destaque</b>: 2 × 3 = 6.</li></ul>
@@ -442,32 +472,69 @@ const Mod2 = (() => {
     },
     {
       id: 'situacoes', nome: 'MMC ou MDC?', gerar: situacoes, n: 5, dica: 'Escolha se o problema é de MMC ou de MDC e depois calcule a resposta.',
-      texto: `<p>Na prova, a questão quase nunca diz qual usar. Procure a ideia por trás da história:</p>
+      texto: `${abre(`A questão quase nunca diz qual usar. Pergunte: <b>é um encontro ou é um corte?</b> Encontro é MMC; corte em partes iguais é MDC.`, `Um alarme toca a cada 6 minutos e outro, a cada 8. Tocaram juntos agora. Quando tocam juntos de novo?`, blocos(['6', '12', '18', ['24', 'juntos']], '→', 'Primeiro alarme: 6, 12, 18 e 24') + blocos(['8', '16', ['24', 'juntos']], '→', 'Segundo alarme: 8, 16 e 24'), `MMC de 6 e 8 = 24`, `É um encontro: eles tocam juntos em 24 minutos.`)}
+      <h3>As pistas de cada um</h3>
       <table><tr><th>MMC</th><th>MDC</th></tr><tr><td>eventos que se repetem</td><td>repartir em partes iguais</td></tr><tr><td>“juntos de novo”</td><td>“maior tamanho possível”</td></tr><tr><td>resposta maior ou igual aos números</td><td>resposta menor ou igual aos números</td></tr></table>
-      <p><b>MMC:</b> um alarme toca a cada 6 minutos e outro a cada 8. Tocaram juntos agora; tocam juntos de novo em 24 minutos.</p>
-      <p><b>MDC:</b> cordas de 12 m e 18 m cortadas em pedaços iguais, os maiores possíveis: pedaços de 6 m.</p>
+      <h3>Uma situação de corte</h3>
+      <p>Cordas de 12 m e 18 m serão cortadas em pedaços iguais, os maiores possíveis, sem sobra. O MDC de 12 e 18 é <b>6</b>: cada pedaço tem 6 m.</p>
       <div class="regra">Leia a pergunta até o fim. Muitas vezes o MDC é o <b>tamanho</b> do pedaço, mas a questão quer a <b>quantidade</b>: 12 ÷ 6 + 18 ÷ 6 = 2 + 3 = 5 pedaços.</div>`
     },
     {
-      id: 'fracoes', nome: 'Frações', gerar: n => fracoes(n), dica: NOTA,
-      texto: `<p>Em ${fr(3, 4)}, o <b>denominador</b> (4) diz em quantas partes o inteiro foi dividido, e o <b>numerador</b> (3) diz quantas foram pegas.</p>
-      <ul><li><b>Simplificar:</b> divida em cima e embaixo pelo mesmo número. ${fr(12, 18)} ÷ 6 = ${fr(2, 3)}.</li>
-      <li><b>Somar e subtrair:</b> deixe os denominadores iguais, usando o MMC. ${fr(1, 2)} + ${fr(1, 3)} = ${fr(3, 6)} + ${fr(2, 6)} = ${fr(5, 6)}.</li>
-      <li><b>Multiplicar:</b> em cima com em cima, embaixo com embaixo. ${fr(2, 3)} × ${fr(4, 5)} = ${fr(8, 15)}.</li>
-      <li><b>Dividir:</b> repita a primeira e multiplique pelo inverso da segunda. ${fr(2, 3)} ÷ ${fr(5, 7)} = ${fr(2, 3)} × ${fr(7, 5)} = ${fr(14, 15)}.</li>
-      <li><b>Fração de um valor:</b> divida pelo de baixo e multiplique pelo de cima. ${fr(3, 5)} de 40 = 40 ÷ 5 × 3 = 24.</li></ul>
-      <div class="regra">Erro clássico: somar embaixo. ${fr(1, 2)} + ${fr(1, 3)} <b>não</b> é ${fr(2, 5)}, que é até menor que ${fr(1, 2)}.</div>`
+      id: 'fracoes', nome: 'Frações', gerar: n => fracoes(n), dica: NOTA, extra: cortaPizza,
+      texto: `${abre(`Uma <b>fração</b> responde: <b>dividi em partes iguais; com quantas fiquei?</b>`, `Uma pizza foi cortada em 4 fatias iguais, e você comeu 3. Que parte da pizza você comeu?`, pizzas([pizza(4, 4, 'o todo: 4 fatias'), pizza(3, 4, 'a parte: 3 fatias')]), `${fr(3, 4)}`, `Lê-se “três quartos”. As fatias pintadas são a parte; a pizza inteira é o todo.`)}
+      <h3>Os nomes</h3>
+      <ul><li>O número de baixo é o <b>denominador</b>: em quantas partes iguais o todo foi dividido. Aqui, 4.</li><li>O número de cima é o <b>numerador</b>: quantas dessas partes foram pegas. Aqui, 3.</li></ul>
+      <p>As fatias precisam ser <b>iguais</b>. Se uma for maior que a outra, não dá para dizer que cada uma é ${fr(1, 4)}.</p>
+
+      <h3>Frações diferentes, mesma quantidade</h3>
+      <p>Veja a mesma metade em três pizzas do mesmo tamanho:</p>
+      ${pizzas([pizza(1, 2, fr(1, 2)), pizza(2, 4, fr(2, 4)), pizza(4, 8, fr(4, 8))], ['=', '='])}
+      <p>Mudou o número de fatias, mas a quantidade de pizza é igual. São <b>frações equivalentes</b>. Para achar uma, multiplique ou divida em cima e embaixo pelo <b>mesmo número</b>.</p>
+      <p><b>Simplificar</b> é dividir até não dar mais: ${fr(12, 18)}, dividindo os dois por 6, vira ${fr(2, 3)}.</p>
+
+      <h3>Somar e subtrair</h3>
+      <p>Quando as fatias têm o <b>mesmo tamanho</b>, basta contar. 1 fatia mais 2 fatias são 3 fatias:</p>
+      ${pizzas([pizza(1, 4, fr(1, 4)), pizza(0, 4, fr(2, 4), 'Pizza em 4 fatias iguais, 2 pintadas', 2), pizza(1, 4, fr(3, 4), 'Pizza em 4 fatias iguais, 3 pintadas', 2)], ['+', '='])}
+      <p>O 4 de baixo não muda, porque o tamanho da fatia não mudou. Na subtração é igual: ${fr(3, 4)} − ${fr(1, 4)} = ${fr(2, 4)}.</p>
+      <p>E quando as fatias têm <b>tamanhos diferentes</b>?</p>
+      ${pizzas([pizza(1, 2, fr(1, 2)), pizza(0, 3, fr(1, 3), 'Pizza em 3 fatias iguais, 1 pintada', 1)], ['+'])}
+      <p>Não dá para contar 1 fatia grande com 1 menor. Corte as duas pizzas em fatias iguais. O MMC de 2 e 3 é 6, então serão 6 fatias:</p>
+      ${pizzas([pizza(3, 6, fr(3, 6)), pizza(0, 6, fr(2, 6), 'Pizza em 6 fatias iguais, 2 pintadas', 2), pizza(3, 6, fr(5, 6), 'Pizza em 6 fatias iguais, 5 pintadas', 2)], ['+', '='])}
+      <p>A metade virou 3 fatias e o terço virou 2. São 3 + 2 = <b>5 fatias de 6</b>.</p>
+      <div class="regra"><b>Erro clássico:</b> somar embaixo. ${fr(1, 2)} + ${fr(1, 3)} <b>não</b> é ${fr(2, 5)}, que é até menor que ${fr(1, 2)}.</div>
+
+      <h3>Multiplicar</h3>
+      <p>Sobrou meia pizza, e você comeu <b>metade dela</b>. Quanto da pizza inteira você comeu? O “de” vira vezes: ${fr(1, 2)} de ${fr(1, 2)}.</p>
+      ${pizzas([pizza(1, 2, `sobrou ${fr(1, 2)}`), pizza(1, 4, `comeu ${fr(1, 4)}`)], ['→'])}
+      <p>A regra dá o mesmo resultado: em cima com em cima, embaixo com embaixo. ${fr(1, 2)} × ${fr(1, 2)} = ${fr(1, 4)}. Outro exemplo: ${fr(2, 3)} × ${fr(4, 5)} = ${fr(8, 15)}.</p>
+
+      <h3>Dividir</h3>
+      <p>Dividir é perguntar <b>quantas vezes cabe</b>. Em meia pizza, quantas fatias de ${fr(1, 4)} cabem?</p>
+      ${pizzas([pizza(1, 2, fr(1, 2)), pizza(1, 4, fr(1, 4)), pizza(2, 4, 'cabem 2')], ['÷', '→'])}
+      <p>Cabem <b>2</b>. Na regra, repita a primeira e multiplique pelo <b>inverso</b> da segunda: ${fr(1, 2)} ÷ ${fr(1, 4)} = ${fr(1, 2)} × ${fr(4, 1)} = ${fr(4, 2)} = 2.</p>
+      <p>Outro exemplo: ${fr(2, 3)} ÷ ${fr(5, 7)} = ${fr(2, 3)} × ${fr(7, 5)} = ${fr(14, 15)}.</p>
+
+      <h3>Fração de um valor</h3>
+      <p>Quanto é ${fr(3, 5)} de R$ 40? Divida o valor em 5 partes iguais e pegue 3:</p>
+      ${faixa(3, 5, '8', '5 partes de 8 reais, 3 pintadas')}
+      <p>Cada parte vale 40 ÷ 5 = 8. Três partes são 3 × 8 = <b>R$ 24</b>.</p>
+
+      <div class="regra"><b>Em resumo:</b> embaixo fica em quantas fatias iguais o todo foi cortado; em cima, quantas foram pegas. Para somar ou subtrair, deixe as fatias iguais. Para multiplicar, em cima com em cima e embaixo com embaixo. Para dividir, multiplique pelo inverso da segunda.</div>`
     },
     {
       id: 'mistos', nome: 'Números mistos', gerar: n => mistos(n), n: 8, dica: NOTA,
-      texto: `<p>Quando o numerador é maior que o denominador, a fração passa de 1 inteiro: é uma fração <b>imprópria</b>. (Quando os dois são iguais, como em ${fr(4, 4)}, ela vale exatamente 1 e também é chamada de imprópria.) Ela também pode ser escrita como <b>número misto</b>, com uma parte inteira e uma fração.</p>
-      <ul><li><b>Misto → fração:</b> inteiro × de baixo + de cima. ${misto(2, 3, 4)}: 2 × 4 + 3 = 11, então ${fr(11, 4)}.</li>
-      <li><b>Fração → misto:</b> divida. 11 ÷ 4 = 2, resto 3, então ${misto(2, 3, 4)}.</li></ul>
+      texto: `${abre(`O <b>número misto</b> responde: <b>quantos inteiros completos há na fração, e quanto passa deles?</b>`, `Cada pizza foi cortada em 4 fatias, e a turma comeu 11 fatias. Quantas pizzas foram?`, pizzas([pizza(4, 4, '1 inteira'), pizza(4, 4, '1 inteira'), pizza(3, 4, fr(3, 4))], ['+', '+']), `${fr(11, 4)} = ${misto(2, 3, 4)}`, `São 2 pizzas inteiras e mais 3 fatias de outra.`)}
+      <h3>Os nomes</h3>
+      <p>Quando o numerador é maior que o denominador, a fração passa de 1 inteiro: é uma fração <b>imprópria</b>. (Quando os dois são iguais, como em ${fr(4, 4)}, ela vale exatamente 1 e também é chamada de imprópria.) Ela também pode ser escrita como <b>número misto</b>, com uma parte inteira e uma fração.</p>
+      <h3>De um para o outro</h3>
+      <ul><li><b>Misto → fração:</b> inteiro × de baixo + de cima. ${misto(2, 3, 4)}: as 2 pizzas têm 2 × 4 = 8 fatias; com mais 3, são 11. Então ${fr(11, 4)}.</li>
+      <li><b>Fração → misto:</b> divida. 11 ÷ 4 = 2, resto 3: são 2 pizzas inteiras e sobram 3 fatias. Então ${misto(2, 3, 4)}.</li></ul>
       <div class="regra">${misto(2, 3, 4)} quer dizer 2 <b>mais</b> ${fr(3, 4)}, e não 2 vezes ${fr(3, 4)}. Para fazer contas, transforme em fração primeiro.</div>`
     },
     {
       id: 'dizimas', nome: 'Dízimas', gerar: dizimas, n: 6, dica: 'Transforme a dízima em fração simplificada (irredutível).',
-      texto: `<p>Numa <b>dízima periódica</b>, um grupo de algarismos se repete para sempre: é o <b>período</b>. Toda dízima dessas vira fração.</p>
+      texto: `${abre(`Uma <b>dízima</b> é uma divisão que nunca acaba. A pergunta é: <b>que fração está por trás dela?</b>`, `Você vai repartir 4 metros de fita entre 9 pessoas. Faça 4 ÷ 9: ponha 0 e a vírgula, e 40 ÷ 9 dá 4, com resto 4. O resto é 4 de novo, e a conta recomeça:`, blocos([['4', 'resto 4'], ['4', 'resto 4'], ['4', 'resto 4'], '…'], '→', 'O algarismo 4 se repete para sempre'), `4 ÷ 9 = 0,444… = ${fr(4, 9)}`, `O grupo que se repete é o <b>período</b>. Aqui, é o 4. Toda dízima assim, chamada <b>periódica</b>, vira fração.`)}
+      <h3>Da dízima para a fração</h3>
       <p><b>A ideia:</b> multiplicar por 10, 100… até alinhar as partes infinitas, e subtrair para elas sumirem.</p>
       <ol><li>x = 0,444…</li><li>10x = 4,444…</li><li>10x − x = 4, ou seja, 9x = 4</li><li>x = ${fr(4, 9)}</li></ol>
       <p><b>O atalho para a prova:</b></p>

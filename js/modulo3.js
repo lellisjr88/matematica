@@ -3,6 +3,7 @@
 'use strict';
 const Mod3 = (() => {
   const { rnd, pick, embaralhar, fmt, ler, igual } = typeof M !== 'undefined' ? M : require('./motor.js');
+  const { abre, pontos, blocos, faixa, malha } = (typeof M !== 'undefined' ? M : require('./motor.js')).aula;
   const b = x => `<b>${x}</b>`;
 
   // ================= AJUDANTES =================
@@ -472,7 +473,8 @@ const Mod3 = (() => {
   const TOPICOS = [
     {
       id: 'razao', nome: 'Razão', gerar: n => razao(n), n: 8, dica: 'Quando a resposta for uma razão, simplifique.',
-      texto: `<p><b>Razão</b> é uma comparação por divisão. Se há 10 carros e 15 motos, a razão entre carros e motos é ${fr(10, 15)} = ${fr(2, 3)}: para cada 2 carros, 3 motos.</p>
+      texto: `${abre(`Uma <b>razão</b> é uma pergunta: <b>para cada tantos de um, quantos há do outro?</b>`, `Um estacionamento tem 10 carros e 15 motos. Junte em grupos iguais, com carros em azul e motos em laranja:`, pontos([[2, 3], [2, 3], [2, 3], [2, 3], [2, 3]], '5 grupos, cada um com 2 carros e 3 motos'), `${fr(10, 15)} = ${fr(2, 3)}`, `Para cada 2 carros, há 3 motos. A razão é essa comparação, feita por divisão.`)}
+      <h3>O que observar</h3>
       <ul><li><b>A ordem importa:</b> o que vem primeiro na pergunta fica em cima. De motos para carros, seria ${fr(3, 2)}.</li>
       <li><b>Velocidade média</b> é a razão entre distância e tempo: 180 km em 2 h dão 90 km/h.</li>
       <li><b>Escala</b> é a razão entre o desenho e o real, na mesma unidade. Em 1 : 200, cada 1 cm do desenho vale 200 cm, que são 2 m.</li></ul>
@@ -480,32 +482,43 @@ const Mod3 = (() => {
     },
     {
       id: 'proporcao', nome: 'Proporção', gerar: n => proporcao(n), n: 8,
-      texto: `<p><b>Proporção</b> é a igualdade entre duas razões: ${fr(2, 3)} = ${fr(8, 12)}. Nela, a <b>multiplicação em cruz</b> dá o mesmo resultado: 2 × 12 = 3 × 8 = 24.</p>
-      <p><b>Para achar o x</b> em ${fr(5, 8)} = ${fr('x', 24)}:</p>
-      <ol><li>Multiplique em cruz: 8x = 5 × 24 = 120.</li><li>Divida: x = 120 ÷ 8 = <b>15</b>.</li></ol>
-      <p><b>Quando a questão dá a soma,</b> pense em partes. Dois números estão na razão ${fr(2, 3)} e somam 40: são 2 + 3 = 5 partes, e cada uma vale 40 ÷ 5 = 8. Os números são 2 × 8 = 16 e 3 × 8 = 24.</p>
+      texto: `${abre(`Uma <b>proporção</b> é uma pergunta: <b>se um número aumenta, quanto o outro precisa aumentar para manter a mesma relação?</b>`, `Uma receita usa 2 ovos para 3 pessoas. Para 12 pessoas, quantos ovos são? Repita a receita até chegar a 12 (ovos em azul, pessoas em laranja):`, pontos([[2, 3], [2, 3], [2, 3], [2, 3]], '4 grupos, cada um com 2 ovos e 3 pessoas'), `${fr(2, 3)} = ${fr(8, 12)}`, `São 8 ovos. As duas razões são iguais, e essa igualdade é a proporção.`)}
+      <h3>A multiplicação em cruz</h3>
+      <p>Em uma proporção, a <b>multiplicação em cruz</b> dá o mesmo resultado: 2 × 12 = 3 × 8 = 24.</p>
+      <p>É ela que acha o número que falta:</p>
+      ${conta([[`${fr(5, 8)} = ${fr('x', 24)}`, 'a proporção'], ['8 × x = 5 × 24', 'multipliquei em cruz'], ['8x = 120', 'fiz a conta'], ['x = 120 ÷ 8', 'o 8 está multiplicando: passa dividindo'], [b('x = 15'), 'o número que faltava']])}
+      <h3>Quando a questão dá a soma</h3>
+      <p>Pense em partes. Dois números estão na razão ${fr(2, 3)} e somam 40: são 2 + 3 = 5 partes, e cada uma vale 40 ÷ 5 = 8. Os números são 2 × 8 = 16 e 3 × 8 = 24.</p>
       <div class="regra">Se a questão der a <b>diferença</b>, subtraia as partes em vez de somar: 3 − 2 = 1 parte.</div>`
     },
     {
       id: 'grandezas', nome: 'Direta ou inversa?', gerar: grandezas, n: 8, dica: 'Pergunte sempre: se uma dobrar, o que acontece com a outra?',
-      texto: `<p>Duas grandezas são <b>proporcionais</b> quando uma muda e a outra acompanha na mesma medida.</p>
+      texto: `${abre(`Grandeza é algo que se mede, como tempo, preço ou distância. A pergunta é: <b>se uma dobra, o que acontece com a outra?</b>`, `2 litros de suco custam R$ 12. E 4 litros?`, blocos([['2 litros', 'R$ 12'], ['4 litros', 'R$ 24']], '→', '2 litros por 12 reais, 4 litros por 24 reais'), `dobrou → dobrou`, `As duas dobraram: a relação é <b>direta</b>.`)}
+      <p>Agora, 2 pedreiros fazem um muro em 12 dias. E 4 pedreiros, no mesmo ritmo?</p>
+      ${blocos([['2 pedreiros', '12 dias'], ['4 pedreiros', '6 dias']], '→', '2 pedreiros em 12 dias, 4 pedreiros em 6 dias')}
+      <p class="eq3">dobrou → caiu pela metade</p>
+      <p>Com mais gente, menos dias: a relação é <b>inversa</b>.</p>
+      <h3>As duas, lado a lado</h3>
       <table><tr><th></th><th>se uma dobra…</th><th>não muda</th></tr><tr><td>Direta ↑↑</td><td>a outra dobra</td><td>a divisão</td></tr><tr><td>Inversa ↑↓</td><td>a outra cai pela metade</td><td>a multiplicação</td></tr></table>
-      <p><b>Direta:</b> litros e preço. 2 litros por R$ 12 e 4 litros por R$ 24: 12 ÷ 2 = 24 ÷ 4 = 6.</p>
-      <p><b>Inversa:</b> pedreiros e dias. 2 pedreiros em 12 dias e 4 pedreiros em 6 dias: 2 × 12 = 4 × 6 = 24.</p>
+      <p><b>Direta:</b> no suco, a divisão dá sempre o mesmo: 12 ÷ 2 = 24 ÷ 4 = 6.</p>
+      <p><b>Inversa:</b> no muro, a multiplicação dá sempre o mesmo: 2 × 12 = 4 × 6 = 24.</p>
       <div class="regra">“Aumentam juntas” <b>não basta</b> para ser direta. O lado e a área do quadrado crescem juntos, mas o dobro do lado dá 4 vezes a área.</div>`
     },
     {
       id: 'divprop', nome: 'Divisão proporcional', gerar: n => divprop(n), n: 5, dica: 'Digite quanto cada pessoa recebe.',
-      texto: `<p>É repartir um valor em partes que seguem <b>pesos</b>, e não em partes iguais.</p>
-      <p><b>Direta:</b> R$ 500 em partes proporcionais a 2 e 3.</p>
-      <ol><li>Some os pesos: 2 + 3 = 5.</li><li>Ache o valor de cada parte: 500 ÷ 5 = 100.</li><li>Multiplique: 2 × 100 = 200 e 3 × 100 = 300.</li></ol>
-      <p><b>Inversa:</b> quem tem o número maior recebe menos. Troque cada número pelo inverso: 2 e 3 viram ${fr(1, 2)} e ${fr(1, 3)}, ou seja, ${fr(3, 6)} e ${fr(2, 6)}. Os pesos são <b>3 e 2</b>. Daí em diante, é igual à direta.</p>
-      <p><b>Mista:</b> o que é direto vai em cima e o que é inverso vai embaixo. Com 4 anos de serviço e 3 faltas, o peso é ${fr(4, 3)}.</p>
+      texto: `${abre(`<b>Divisão proporcional</b> é uma pergunta: <b>como repartir quando cada um tem direito a uma quantidade diferente?</b>`, `Ana trabalhou 2 horas e Bia, 3 horas. Juntas, receberam R$ 500. Quanto cabe a cada uma? São 5 horas, então divida em 5 partes (as de Ana estão pintadas):`, faixa(2, 5, '100', '5 partes de 100 reais: 2 de Ana e 3 de Bia'), `200 + 300 = 500`, `Ana recebe R$ 200 e Bia, R$ 300. Os números 2 e 3 são os <b>pesos</b>.`)}
+      <h3>Direta: peso maior, parte maior</h3>
+      ${conta([['2 + 3 = 5', 'somei os pesos: são 5 partes'], ['500 ÷ 5 = 100', 'cada parte vale R$ 100'], ['2 × 100 = <b>200</b>', 'Ana, que tem 2 partes'], ['3 × 100 = <b>300</b>', 'Bia, que tem 3 partes']])}
+      <h3>Inversa: número maior, parte menor</h3>
+      <p>É o caso de repartir um prêmio conforme as faltas: quem tem o número maior recebe menos. Troque cada número pelo inverso: 2 e 3 viram ${fr(1, 2)} e ${fr(1, 3)}, ou seja, ${fr(3, 6)} e ${fr(2, 6)}. Os pesos são <b>3 e 2</b>. Daí em diante, é igual à direta.</p>
+      <h3>Mista</h3>
+      <p>O que é direto vai em cima e o que é inverso vai embaixo. Com 4 anos de serviço e 3 faltas, o peso é ${fr(4, 3)}.</p>
       <div class="regra">Confira sempre: a soma das partes tem que dar o valor total.</div>`
     },
     {
       id: 'regra3', nome: 'Regra de três simples', gerar: regra3, n: 6, extra: montador(() => regra3(2)),
-      texto: `<p>A regra de três acha um valor quando você conhece os outros três. Exemplo: 4 pintores pintam um prédio em 9 dias. E 6 pintores?</p>
+      texto: `${abre(`A <b>regra de três</b> é uma pergunta: <b>conheço três números; qual é o quarto?</b>`, `4 pintores pintam um prédio em 9 dias. No mesmo ritmo, em quantos dias 6 pintores fazem o serviço?`, blocos([['4 pintores', '9 dias'], ['6 pintores', 'x dias']], '→', '4 pintores em 9 dias, 6 pintores em x dias'), `6 × x = 4 × 9`, `Com mais pintores, o serviço acaba antes. Então o x tem que ser <b>menor que 9</b>. Veja como chegar nessa conta:`)}
+      <h3>Passo a passo</h3>
       <ol><li><b>Monte a tabela</b>, com x no que a pergunta quer.</li><li><b>Decida a relação.</b> Mais pintores, menos dias: inversa. Setas contrárias.</li><li><b>Monte a proporção.</b> Se for direta, copie como está. Se for inversa, <b>vire</b> a outra razão.</li><li><b>Multiplique em cruz.</b></li></ol>
       ${tabR3(exemploR3, true)}
       <p>${equacao(exemploR3)}, então 6x = 9 × 4 = 36 e x = <b>6 dias</b>.</p>
@@ -513,8 +526,8 @@ const Mod3 = (() => {
     },
     {
       id: 'composta', nome: 'Regra de três composta', gerar: composta, n: 4, extra: montador(() => composta(pick([2, 2, 3]))),
-      texto: `<p>É a regra de três com <b>três ou mais grandezas</b>. O segredo é comparar <b>uma de cada vez com o x</b>, imaginando que as outras não mudam.</p>
-      <p>Exemplo: 3 impressoras imprimem 600 páginas em 10 minutos. Em quantos minutos 5 impressoras imprimem 1.500 páginas?</p>
+      texto: `${abre(`Na <b>regra de três composta</b>, a pergunta é a mesma, mas <b>mais de uma coisa muda ao mesmo tempo</b>.`, `3 impressoras imprimem 600 páginas em 10 minutos. Em quantos minutos 5 impressoras iguais imprimem 1.500 páginas?`, blocos([['10 min', '3 impressoras, 600 páginas'], ['x min', '5 impressoras, 1.500 páginas']], '→', '3 impressoras, 600 páginas, 10 minutos; 5 impressoras, 1500 páginas, x minutos'), `10 min → x min`, `Mudaram as impressoras e as páginas. O segredo é comparar <b>uma de cada vez com o x</b>, imaginando que a outra não mudou.`)}
+      <h3>Passo a passo</h3>
       ${tabR3({ cols: [{ nome: 'Impressoras', rel: 'i', a: 3, b: 5 }, { nome: 'Páginas', rel: 'd', a: 600, b: 1500 }], alvo: { nome: 'Minutos', a: 10 } }, true)}
       <ul><li>Mais impressoras, menos minutos: inversa. Essa razão vira: ${fr(5, 3)}.</li><li>Mais páginas, mais minutos: direta. Fica como está: ${fr(600, '1.500')} = ${fr(2, 5)}.</li></ul>
       <p>${fr(10, 'x')} = ${fr(5, 3)} × ${fr(2, 5)} = ${fr(2, 3)}, então 2x = 30 e x = <b>15 minutos</b>.</p>
@@ -524,7 +537,8 @@ const Mod3 = (() => {
       id: 'porcentagem', nome: 'Porcentagem', gerar: n => porcentagem(n), extra: mudaPct,
       // os três primeiros exemplos seguem a ordem da aula
       exemplo: k => k < 3 ? porcentagem(k ? 2 : 1, ['de', 'qual', 'total'][k]) : porcentagem(2),
-      texto: `<div class="aula"><h3>Comece aqui: o que é 30%?</h3>
+      texto: `<div class="aula">${abre(`<b>Porcentagem</b> é uma pergunta: <b>de cada 100, quantos?</b>`, `Uma turma tem 40 alunos, e 30% deles vão de ônibus. Quantos são? Divida a turma em 10 grupos iguais. Cada grupo tem 4 alunos e vale 10% da turma:`, faixa(3, 10, '4', '10 grupos de 4 alunos; 3 grupos pintados são 30%, ou 12 alunos'), `30% de 40 = 12`, `São 3 grupos de 4: <b>12 alunos</b>.`)}
+      <h3>O que é 30%?</h3>
       <p><b>Por cento</b> quer dizer <b>em cada 100</b>. Então 30% são 30 em cada 100. Veja 100 quadradinhos, com 30 pintados:</p>
       ${cem(30)}
       <p>O <b>100%</b> é tudo: os 100 quadradinhos. <b>50%</b> é a metade deles.</p>
@@ -534,10 +548,7 @@ const Mod3 = (() => {
       <table><tr><th>porcentagem</th><th>divisão</th><th>decimal</th></tr><tr><td>30%</td><td>30 ÷ 100</td><td>0,30</td></tr><tr><td>5%</td><td>5 ÷ 100</td><td>0,05</td></tr><tr><td>100%</td><td>100 ÷ 100</td><td>1</td></tr></table>
       <p>O zero no fim não muda o valor: 0,30 é o mesmo que 0,3. Já o zero depois da vírgula muda: 5% é <b>0,05</b>. Se você escrever 0,5, estará usando 50%.</p>
 
-      <h3>Um exemplo para a aula toda</h3>
-      <p>Uma turma tem <b>40 alunos</b>, e <b>30%</b> deles vão de ônibus. São <b>12 alunos</b>. Vamos dividir a turma em 10 grupos iguais. Cada grupo tem 4 alunos e vale 10% da turma:</p>
-      ${barra(3, 4, 'Turma de 40 alunos em 10 grupos de 4; 3 grupos pintados são 30%, ou 12 alunos')}
-      <p>Há três números nessa história:</p>
+      <h3>Os três números da história</h3>
       <ul><li>o <b>total</b>: 40 alunos, a turma inteira (100%);</li><li>a <b>porcentagem</b>: 30%;</li><li>a <b>parte</b>: 12 alunos, os que vão de ônibus.</li></ul>
       <p>As questões costumam dar dois desses números e pedir o terceiro. Por isso são três tipos de pergunta.</p>
 
@@ -578,16 +589,30 @@ const Mod3 = (() => {
     },
     {
       id: 'variacao', nome: 'Aumentos e descontos', gerar: n => variacao(n), n: 8,
-      texto: `<p>O caminho mais rápido é o <b>fator</b>: some ou tire a porcentagem de 100% e escreva em decimal.</p>
-      <table><tr><th>variação</th><th>fica</th><th>fator</th></tr><tr><td>+ 20%</td><td>120%</td><td>1,20</td></tr><tr><td>− 20%</td><td>80%</td><td>0,80</td></tr><tr><td>+ 5%</td><td>105%</td><td>1,05</td></tr></table>
-      <ul><li><b>Preço novo</b> = antigo × fator. R$ 150 com 20% de desconto: 150 × 0,80 = R$ 120.</li><li><b>Preço antigo</b> = novo ÷ fator. Custa R$ 120 depois de 20% de desconto: 120 ÷ 0,80 = R$ 150.</li><li><b>Porcentagem da mudança</b> = diferença ÷ valor <b>antigo</b>. De 80 para 100: 20 ÷ 80 = 25%.</li></ul>
-      <div class="regra">Para voltar ao preço antigo, não some 20% de volta: 120 + 20% = 144, e não 150. A porcentagem foi calculada sobre outro valor.</div>`
+      texto: `${abre(`Aumento e desconto são uma pergunta: <b>depois da mudança, quantos por cento do preço eu pago?</b>`, `Uma mochila de R$ 150 está com 20% de desconto. Quanto você paga? Divida o preço em 10 partes de 10%. O desconto tira 2 delas:`, faixa(8, 10, '15', '10 partes de 15 reais, 8 pintadas'), `150 × 0,80 = 120`, `De 100% saíram 20%, e ficaram <b>80%</b>. Você paga 80% de R$ 150, que são R$ 120.`)}
+      <h3>O fator</h3>
+      <p>O 0,80 da conta se chama <b>fator</b>: é a porcentagem que você paga, em decimal. No desconto, tire de 100%. No aumento, some a 100%:</p>
+      <table><tr><th>variação</th><th>você paga</th><th>fator</th></tr><tr><td>− 20%</td><td>100% − 20% = 80%</td><td>0,80</td></tr><tr><td>+ 20%</td><td>100% + 20% = 120%</td><td>1,20</td></tr><tr><td>+ 5%</td><td>100% + 5% = 105%</td><td>1,05</td></tr></table>
+      <h3>1. Falta o preço novo</h3>
+      <p>“A mochila custava R$ 150 e teve 20% de desconto. Quanto custa agora?”</p>
+      ${conta([['100% − 20% = 80%', 'a porcentagem que se paga'], ['150 × 0,80', 'preço antigo vezes o fator'], [b('R$ 120'), 'o preço novo']])}
+      <h3>2. Falta o preço antigo</h3>
+      <p>“Com 20% de desconto, a mochila sai por R$ 120. Quanto custava antes?”</p>
+      ${conta([['antigo × 0,80 = 120', 'é a mesma conta, sem saber o antigo'], ['antigo = 120 ÷ 0,80', 'o 0,80 está multiplicando: passa dividindo'], [b('R$ 150'), 'o preço antes do desconto']])}
+      <h3>3. Falta a porcentagem</h3>
+      <p>“A mochila passou de R$ 150 para R$ 120. Qual foi o desconto?”</p>
+      ${conta([['150 − 120 = 30', 'quanto mudou, em reais'], ['30 ÷ 150 = 0,20', 'divida pelo preço de <b>antes</b>'], [b('20%'), 'o desconto em porcentagem']])}
+      <div class="regra"><b>Cuidado na volta:</b> para voltar de R$ 120 a R$ 150, não basta aumentar 20%. Vinte por cento de 120 são 24, e daria só R$ 144. A porcentagem agora é tirada de outro valor.</div>`
     },
     {
       id: 'sucessivos', nome: 'Variações sucessivas', gerar: n => sucessivos(n), n: 6, dica: 'Não some as porcentagens: multiplique os fatores.',
-      texto: `<p>Quando há um aumento ou desconto <b>depois do outro</b>, o segundo é calculado sobre o preço já mudado. Por isso as porcentagens não se somam: os <b>fatores se multiplicam</b>.</p>
-      <p>Dois descontos seguidos, de 20% e 10%:</p>
-      <ol><li>Fatores: 0,80 e 0,90.</li><li>Multiplique: 0,80 × 0,90 = 0,72.</li><li>Sobrou 72% do preço, então o desconto total foi de <b>28%</b>, e não de 30%.</li></ol>
+      texto: `${abre(`São mudanças de preço <b>uma depois da outra</b>. A pergunta é: <b>no fim, quanto mudou ao todo?</b>`, `Um tênis de R$ 100 teve 20% de desconto. Depois, mais 10% sobre o preço já baixado. Quanto custa agora?`, blocos([['R$ 100', 'no começo'], ['R$ 80', 'depois dos 20%'], ['R$ 72', 'depois dos 10%']], '→', 'De 100 para 80 e de 80 para 72 reais'), `100 × 0,80 × 0,90 = 72`, `De R$ 100 para R$ 72, o desconto total foi de <b>28%</b>, e não de 30%.`)}
+      <h3>Por que não são 30%?</h3>
+      <p>Porque o segundo desconto não é tirado dos R$ 100. Ele é tirado dos R$ 80 que sobraram: 10% de 80 são R$ 8, e não R$ 10.</p>
+      <h3>O caminho direto: multiplique os fatores</h3>
+      <p>Dá para achar o total mesmo sem saber o preço:</p>
+      ${conta([['0,80 e 0,90', 'os fatores: 100% − 20% e 100% − 10%'], ['0,80 × 0,90 = 0,72', 'multipliquei os dois'], ['72%', 'a parte do preço que se paga'], [b('100% − 72% = 28%'), 'o desconto total']])}
+      <p>Com aumentos é igual, usando fatores maiores que 1. Dois aumentos de 10%: 1,10 × 1,10 = 1,21, ou seja, 21% ao todo.</p>
       <div class="regra">Subir 10% e depois cair 10% <b>não</b> volta ao começo: 1,10 × 0,90 = 0,99. O preço fica 1% menor.</div>`
     }
   ];

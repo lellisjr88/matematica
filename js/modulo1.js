@@ -3,6 +3,7 @@
 'use strict';
 const Mod1 = (() => {
   const { rnd, pick, fmt, fixo, embaralhar, armar, chave } = typeof M !== 'undefined' ? M : require('./motor.js');
+  const { abre, pontos, blocos, faixa, malha } = (typeof M !== 'undefined' ? M : require('./motor.js')).aula;
   const b = x => `<b>${x}</b>`;
 
 
@@ -307,7 +308,8 @@ const Mod1 = (() => {
   const TOPICOS = [
     {
       id: 'tabuada', nome: 'Tabuada', gerar: n => { const [x, y] = faixaT[n]; return tabuada(pick(['x', 'd']), rnd(x, y), rnd(1, 10)); },
-      texto: `<p>A tabuada de um número é a lista dele multiplicado por 1, 2, 3… até 10. Ela é a base de quase tudo no resto do app.</p>
+      texto: `${abre(`<b>Multiplicar</b> responde a uma pergunta: <b>quanto dá juntar vários grupos iguais?</b>`, `Há 3 caixas com 4 lápis em cada uma. Quantos lápis são?`, pontos([4, 4, 4], '3 grupos com 4 bolinhas cada'), `3 × 4 = 12`, `É o mesmo que 4 + 4 + 4. A <b>tabuada</b> é a lista dessas respostas: um número multiplicado por 1, 2, 3… até 10.`)}
+      <h3>Atalhos</h3>
       <p>Você não precisa decorar tudo de uma vez. Alguns atalhos resolvem boa parte:</p>
       <ul><li><b>× 10:</b> coloca um zero no final (7 × 10 = 70).</li>
       <li><b>× 5:</b> é a metade do × 10 (8 × 5 = metade de 80 = 40).</li>
@@ -318,7 +320,9 @@ const Mod1 = (() => {
     },
     {
       id: 'adicao', nome: 'Adição e subtração', gerar: n => adicao(n),
-      texto: `<p>Na <b>adição</b>, os números somados são as <b>parcelas</b> e o resultado é a <b>soma</b>. Na <b>subtração</b>, fazemos <b>minuendo − subtraendo = diferença</b>.</p>
+      texto: `${abre(`<b>Somar</b> é juntar: quanto dá ao todo? <b>Subtrair</b> é tirar: quanto sobra?`, `Você tinha 8 figurinhas e ganhou 5. Com quantas ficou?`, pontos([8, [0, 5]], '8 bolinhas azuis e 5 laranjas'), `8 + 5 = 13`, `Se depois você der 4, sobram 13 − 4 = <b>9</b>.`)}
+      <h3>Com números maiores, arme a conta</h3>
+      <p>Na <b>adição</b>, os números somados são as <b>parcelas</b> e o resultado é a <b>soma</b>. Na <b>subtração</b>, fazemos <b>minuendo − subtraendo = diferença</b>.</p>
       <p>Para fazer no papel, <b>arme a conta</b>: unidade embaixo de unidade, dezena embaixo de dezena, e assim por diante. Depois resolva <b>coluna por coluna, da direita para a esquerda</b>.</p>
       <div class="ex-lado"><div><b>Adição com “vai um”</b>${somaArmada(347, 285).pronta}</div><div><b>Subtração com “empresta”</b>${subArmada(532, 287).pronta}</div></div>
       <ul><li><b>Vai um:</b> se a coluna dá 10 ou mais, escreva só a unidade e leve o 1 para a coluna da esquerda (o número pequeno em cima).</li>
@@ -327,7 +331,9 @@ const Mod1 = (() => {
     },
     {
       id: 'multiplicacao', nome: 'Multiplicação', gerar: n => multiplicacao(n),
-      texto: `<p>Os números multiplicados são os <b>fatores</b> e o resultado é o <b>produto</b>. Arme a conta com o número maior em cima e multiplique <b>da direita para a esquerda</b>.</p>
+      texto: `${abre(`Multiplicar números grandes parece difícil, mas a pergunta é simples: <b>em que partes fáceis dá para separar a conta?</b>`, `São 6 caixas com 47 canetas cada. Separe o 47 em 40 e 7:`, blocos([['240', '40 × 6'], ['42', '7 × 6']], '+', '40 vezes 6 dá 240, mais 7 vezes 6 que dá 42'), `47 × 6 = 240 + 42 = 282`, `A conta armada faz exatamente isso, só que em menos espaço.`)}
+      <h3>A conta armada</h3>
+      <p>Os números multiplicados são os <b>fatores</b> e o resultado é o <b>produto</b>. Arme a conta com o número maior em cima e multiplique <b>da direita para a esquerda</b>.</p>
       <div class="ex-lado"><div><b>Por 1 algarismo</b>${multArmada(47, 6).pronta}</div><div><b>Por 2 algarismos</b>${multArmada(23, 14).pronta}</div></div>
       <ol><li>Multiplique cada algarismo de cima pelo de baixo. Se der 10 ou mais, escreva a unidade e “vai” a dezena, que é somada na próxima multiplicação.</li>
       <li>Com 2 algarismos embaixo: primeiro tudo pelas unidades (23 × 4 = 92); depois tudo pelas dezenas (23 × 1 = 23), escrito <b>uma casa para a esquerda</b>, porque aquele 1 vale 10.</li>
@@ -336,8 +342,11 @@ const Mod1 = (() => {
     },
     {
       id: 'divisao', nome: 'Divisão com resto', gerar: n => divisao(n),
-      texto: `<p>Numa divisão temos: <b>dividendo</b> (D), <b>divisor</b> (d), <b>quociente</b> (q) e <b>resto</b> (r). Eles sempre se ligam assim:</p>
+      texto: `${abre(`<b>Dividir</b> é repartir em partes iguais. A pergunta é: <b>quanto fica para cada um, e quanto sobra?</b>`, `São 14 balas para 4 crianças, todas com a mesma quantidade.`, pontos([3, 3, 3, 3, [0, 2]], '4 grupos com 3 bolinhas e 2 bolinhas sobrando'), `14 ÷ 4 = 3, resto 2`, `Cada criança recebe 3 balas, e 2 sobram. Para conferir: 4 × 3 + 2 = 14.`)}
+      <h3>Os nomes</h3>
+      <p>Numa divisão temos: <b>dividendo</b> (D), <b>divisor</b> (d), <b>quociente</b> (q) e <b>resto</b> (r). Eles sempre se ligam assim:</p>
       <div class="regra" style="font-size:22px;font-weight:700">D = d × q + r</div>
+      <h3>A conta na chave</h3>
       <p>No papel, use a <b>chave</b>: dividendo à esquerda, divisor dentro da chave, quociente embaixo do divisor.</p>
       ${chave(256, 3).html}
       <ol><li>Pegue algarismos do dividendo, da esquerda para a direita, até formar um número que dê para dividir: 2 não dá por 3, então pegue 25.</li>
@@ -348,7 +357,9 @@ const Mod1 = (() => {
     },
     {
       id: 'decimais', nome: 'Números decimais', gerar: n => decimais(n),
-      texto: `<p>Números decimais têm vírgula: 3,75 = 3 inteiros e 75 centésimos. Cada operação tem sua regra para a vírgula:</p>
+      texto: `${abre(`Um <b>número decimal</b> responde: <b>quanto vale o que não é inteiro?</b> A vírgula separa os inteiros do pedaço que passa deles.`, `Um lanche custa R$ 12,50 e um suco, R$ 3,75. Quanto dá tudo?`, blocos([['R$ 12,50', 'lanche'], ['R$ 3,75', 'suco']], '+', 'Lanche de 12,50 mais suco de 3,75'), `12,50 + 3,75 = 16,25`, `Em 3,75 há 3 inteiros e 75 centésimos: 3 reais e 75 centavos.`)}
+      <h3>As quatro operações</h3>
+      <p>Cada operação tem sua regra para a vírgula:</p>
       <p><b>Somar e subtrair:</b> vírgula embaixo de vírgula. Complete com zeros para igualar as casas (12,5 vira 12,50) e desça a vírgula no resultado.</p>
       ${armar([{ s: '12,50' }, { s: '3,75', sinal: '+' }, { regua: true }, { s: '16,25', res: true }])}
       <p><b>Multiplicar:</b> arme pela direita (as vírgulas não precisam alinhar), multiplique sem vírgula e conte as casas: 1 casa + 1 casa = 2 casas no resultado.</p>
@@ -358,17 +369,23 @@ const Mod1 = (() => {
     },
     {
       id: 'sinais', nome: 'Regra de sinais', gerar: n => sinais(n),
-      texto: `<p><b>Multiplicação e divisão</b> — olhe só os dois sinais:</p>
+      texto: `${abre(`O <b>sinal</b> responde: <b>de que lado do zero está o número?</b> Com menos, fica abaixo do zero; com mais, acima.`, `Fazia 9 graus negativos, e a temperatura subiu 4 graus. Quanto ficou?`, `<svg class="reta" viewBox="0 0 340 84" role="img" aria-label="Reta de menos 10 a 2: do menos 9, quatro passos para a direita chegam ao menos 5"><g stroke="currentColor" stroke-width="2"><path d="M10 52H330"/>${Array.from({ length: 13 }, (_, i) => `<path d="M${20 + i * 25} 47v10"/>`).join('')}</g><path d="M45 42C70 10 120 10 143 38" fill="none" stroke="var(--dif)" stroke-width="3"/><path d="M134 34l10 6 2-12" fill="none" stroke="var(--dif)" stroke-width="3"/><g fill="currentColor" font-size="14" font-weight="800" text-anchor="middle"><text x="95" y="13">+4</text><text x="45" y="76">−9</text><text x="145" y="76">−5</text><text x="270" y="76">0</text></g></svg>`, `(−9) + (+4) = −5`, `Subiu, mas continua abaixo de zero.`)}
+      <h3>Somar</h3>
+      <ul><li><b>Sinais iguais:</b> some e mantenha o sinal. (−3) + (−5) = −8.</li>
+      <li><b>Sinais diferentes:</b> esqueça os sinais por um momento, faça o maior menos o menor (9 − 4 = 5) e ponha o sinal de quem está mais longe do zero. Em (−9) + (+4), o 9 é maior e tem o menos: −5.</li></ul>
+      <h3>Subtrair</h3>
+      <p>A subtração vira soma do oposto: (−2) − (−7) = (−2) + (+7) = +5.</p>
+      <h3>Multiplicar e dividir</h3>
+      <p>Pense em 3 dívidas de R$ 5: 3 × (−5) = −15. Aqui, olhe só os dois sinais:</p>
       <table><tr><th>sinais</th><th>resultado</th></tr><tr><td>iguais (+ e +, − e −)</td><td>+</td></tr><tr><td>diferentes (+ e −)</td><td>−</td></tr></table>
       <p>Com vários fatores, conte os negativos: quantidade <b>par</b> dá +, <b>ímpar</b> dá −.</p>
-      <p><b>Adição</b> — é diferente:</p>
-      <ul><li>Sinais iguais: some e mantenha o sinal. (−3) + (−5) = −8.</li>
-      <li>Sinais diferentes: esqueça os sinais por um momento, faça o maior menos o menor (9 − 4 = 5) e ponha o sinal de quem está mais longe do zero. (−9) + (+4) = −5, porque o 9 é maior que o 4 e tem o sinal de menos.</li></ul>
-      <div class="regra"><b>Subtração</b> vira soma do oposto: (−2) − (−7) = (−2) + (+7) = +5.</div>`
+      <div class="regra"><b>Não misture:</b> “menos com menos dá mais” vale para multiplicar e dividir. Na soma, (−3) + (−5) = <b>−8</b>.</div>`
     },
     {
       id: 'expressoes', nome: 'Expressões numéricas', gerar: n => expressoes(n),
-      texto: `<p>Numa expressão, a ordem das contas muda o resultado. Siga sempre esta sequência:</p>
+      texto: `${abre(`Uma <b>expressão</b> junta várias contas. A pergunta é: <b>qual delas se faz primeiro?</b>`, `Você comprou um lanche de R$ 10 e 3 sucos de R$ 4 cada. Quanto gastou?`, blocos([['10', 'lanche'], ['4', 'suco'], ['4', 'suco'], ['4', 'suco']], '+', 'Um lanche de 10 mais três sucos de 4'), `10 + 3 × 4 = 10 + 12 = 22`, `Se você somasse antes, faria 13 × 4 = 52, que não é o valor da compra. A ordem muda o resultado.`)}
+      <h3>A ordem certa</h3>
+      <p>Siga sempre esta sequência:</p>
       <ol><li>Primeiro o que está dentro dos <b>parênteses ( )</b>, depois <b>colchetes [ ]</b>, depois <b>chaves { }</b> — sempre de dentro para fora.</li>
       <li>Dentro de cada parte: <b>× e ÷ primeiro</b>, na ordem em que aparecem. (Se houver potência ou raiz, assunto do Módulo 4, elas vêm antes de × e ÷.)</li>
       <li>Por último <b>+ e −</b>, também na ordem em que aparecem, da esquerda para a direita.</li></ol>

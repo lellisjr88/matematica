@@ -9,6 +9,7 @@
 'use strict';
 const Mod5 = (() => {
   const { rnd, pick, fmt, ler, igual } = typeof M !== 'undefined' ? M : require('./motor.js');
+  const { abre, pontos, blocos, faixa, malha } = (typeof M !== 'undefined' ? M : require('./motor.js')).aula;
   const b = x => `<b>${x}</b>`;
 
   // ================= AJUDANTES =================
@@ -453,7 +454,7 @@ const Mod5 = (() => {
     },
     {
       id: 'polinomios', nome: 'Polinômios', gerar: polinomios, n: 8, dica: DICAP,
-      texto: `<p>O nome assusta, mas a ideia é simples: <b>polinômio</b> é uma soma de pedaços, como 5x + 3. Cada pedaço se chama <b>termo</b>.</p>
+      texto: `${abre(`O nome assusta, mas um <b>polinômio</b> só responde: <b>o que eu tenho, separado por tipo?</b>`, `Há 5 caixas com x balas cada e mais 3 balas soltas. Como escrever tudo isso?`, caixas(5, 3, '5 caixas com x balas cada e mais 3 balas soltas'), `5x + 3`, `Cada pedaço da soma se chama <b>termo</b>: aqui são dois, o 5x e o 3.`)}
       <h3>Só se junta o que é do mesmo tipo</h3>
       <p>Pense de novo nas caixas com x balas. 2 caixas mais 3 caixas são 5 caixas:</p>
       <p class="eq3">2x + 3x = 5x</p>
@@ -475,9 +476,13 @@ const Mod5 = (() => {
     },
     {
       id: 'notaveis', nome: 'Produtos notáveis', gerar: notaveis, n: 8, dica: DICAP,
-      texto: `<p><b>Produto</b> é o resultado de uma multiplicação. <b>Notável</b> quer dizer que merece atenção. São multiplicações que aparecem tanto que vale conhecer o atalho.</p>
-      <h3>Primeiro, um teste com números</h3>
-      <p>Será que (2 + 3)<sup>2</sup> é igual a 2<sup>2</sup> + 3<sup>2</sup>?</p>
+      texto: `<p><b>Produto</b> é o resultado de uma multiplicação. <b>Notável</b> quer dizer que merece atenção. São multiplicações que aparecem tanto que vale conhecer o atalho. A pergunta mais comum é: <b>quanto dá uma soma vezes ela mesma?</b></p>
+      <h3>Uma situação</h3>
+      <p>Um canteiro quadrado tem 2 metros de lado. Você aumentou cada lado em 3 metros. Qual é a área agora?</p>
+      <p class="eq3">(2 + 3)<sup>2</sup> = 25</p>
+      <p>O lado novo é 2 + 3 = 5 metros, e a área é 5 × 5 = 25 m².</p>
+      <h3>O erro mais comum</h3>
+      <p>Será que (2 + 3)<sup>2</sup> é o mesmo que 2<sup>2</sup> + 3<sup>2</sup>?</p>
       <ul><li>(2 + 3)<sup>2</sup> = 5<sup>2</sup> = 5 × 5 = <b>25</b></li><li>2<sup>2</sup> + 3<sup>2</sup> = 4 + 9 = <b>13</b></li></ul>
       <p>Deu diferente! Faltaram 12. O desenho mostra de onde eles vêm.</p>
       <h3>O quadrado da soma, no desenho</h3>
@@ -529,12 +534,11 @@ const Mod5 = (() => {
     },
     {
       id: 'inequacao', nome: 'Inequação do 1º grau', gerar: inequacao, n: 6,
-      texto: `<p>Na equação, os dois lados são iguais. Na <b>inequação</b>, um lado é <b>maior ou menor</b> que o outro.</p>
+      texto: `${abre(`Na equação, os dois lados são iguais. A <b>inequação</b> faz outra pergunta: <b>até quanto o x pode ir?</b>`, `Você tem R$ 20. A passagem custa R$ 5 e cada lanche, R$ 3. Quantos lanches (x) dá para comprar?`, blocos([['5', 'passagem'], ['3x', 'lanches']], '+', 'Passagem de 5 mais x lanches de 3'), `3x + 5 ≤ 20`, `O gasto pode ser menor que 20 ou igual a 20, mas não pode passar. É isso que o sinal <b>≤</b> diz.`)}
       <h3>Os quatro sinais</h3>
       <table><thead><tr><th>Sinal</th><th>Lê-se</th></tr></thead><tbody><tr><td>&lt;</td><td>menor que</td></tr><tr><td>&gt;</td><td>maior que</td></tr><tr><td>≤</td><td>menor ou igual a</td></tr><tr><td>≥</td><td>maior ou igual a</td></tr></tbody></table>
       <p>Para não confundir: a abertura fica sempre do lado do número <b>maior</b>. Em 3 &lt; 8, ela está virada para o 8.</p>
-      <h3>Uma situação</h3>
-      <p>Você tem R$ 20. A passagem custa R$ 5 e cada lanche, R$ 3. Quantos lanches (x) dá para comprar?</p>
+      <h3>Resolvendo</h3>
       ${conta([['3x + 5 ≤ 20', 'lanches mais passagem: no máximo 20'], [`3x ≤ 20 ${mv('− 5')}`, 'o 5 estava somando: passou subtraindo'], ['3x ≤ 15', 'fiz a conta'], [`x ≤ 15 ${mv('÷ 3')}`, 'o 3 estava multiplicando: passou dividindo'], [b('x ≤ 5'), '15 ÷ 3 = 5']])}
       <p>A resposta não é um número só. <b>x ≤ 5</b> quer dizer: 5 lanches ou menos.</p>
       <h3>A única diferença para a equação</h3>
@@ -565,9 +569,14 @@ const Mod5 = (() => {
     },
     {
       id: 'segundo', nome: 'Equação do 2º grau', gerar: segundo, n: 5, extra: montaBk, dica: NOTARZ,
-      texto: `<p>É a equação em que aparece <b>${X2}</b>, isto é, x vezes x. As respostas dela se chamam <b>raízes</b>. Pode haver duas, uma ou nenhuma.</p>
+      texto: `<p>É a equação em que aparece <b>${X2}</b>, isto é, x vezes x. A pergunta é: <b>que números o x pode ser?</b> As respostas se chamam <b>raízes</b>. Pode haver duas, uma ou nenhuma.</p>
+      <h3>Uma situação</h3>
+      <p>Um piso quadrado tem 49 ladrilhos. Quantos ladrilhos (x) há em cada lado?</p>
+      ${malha(7, 'Quadrado com 7 fileiras de 7 ladrilhos')}
+      <p class="eq3">${X2} = 49</p>
+      <p>São 7 fileiras de 7, então x = 7. No piso, só o 7 serve, porque não existe lado negativo. Mas a equação tem mais uma resposta.</p>
       <h3>Por que duas respostas?</h3>
-      <p>Que número vezes ele mesmo dá 49? O 7 serve: 7 × 7 = 49. Mas o −7 também serve: (−7) × (−7) = 49.</p>
+      <p>Que número vezes ele mesmo dá 49? O 7 serve: 7 × 7 = 49. E o −7 também serve: (−7) × (−7) = 49.</p>
       <p>Então ${X2} = 49 tem duas raízes: <b>7 e −7</b>. Quando a equação é assim, só com ${X2} e um número, basta pensar desse jeito.</p>
       <h3>Quando só há ${X2} e x</h3>
       <p>Se uma multiplicação dá zero, um dos números multiplicados <b>é</b> zero. Use essa ideia:</p>
@@ -591,6 +600,7 @@ const Mod5 = (() => {
     {
       id: 'girard', nome: 'Soma e produto', gerar: girard, n: 6, dica: 'Responda com números inteiros, com sinal se precisar.',
       texto: `<h3>Uma adivinha</h3>
+      <p>Esta aula é uma pergunta: <b>que dois números têm esta soma e este produto?</b> Produto é o resultado da multiplicação.</p>
       <p>Pensei em dois números. <b>Somados, dão 7. Multiplicados, dão 10.</b> Quais são?</p>
       <p>Comece pela multiplicação, porque há poucas opções:</p>
       <table><thead><tr><th>Dão 10</th><th>Somam</th></tr></thead><tbody><tr><td>1 × 10</td><td>11 ✗</td></tr><tr><td>2 × 5</td><td>7 ✓</td></tr></tbody></table>

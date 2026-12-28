@@ -85,6 +85,7 @@ Os textos e exercícios foram escritos para o app. As regras foram comparadas co
 - Introdução à Porcentagem (voltar ao valor de antes): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/ddyecs8bh1s8w.pdf
 
 **Módulo 4**
+- Universidade Federal de Sergipe, Geologia Geral, aula 2 (distância da Terra ao Sol, cerca de 150 milhões de km; consulta em 28/12/2026): https://cesad.ufs.br/ORBI/public/uploadCatalago/09483515082017Geologia_Geral_Aula_2.pdf
 - Potenciação (potências, raízes e expoente fracionário): https://portaldaobmep.impa.br/uploads/material_teorico/hjcyue2k9jww8.pdf
 - Notação Científica e Dízimas Periódicas: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/1qtwjeaa5f7s.pdf
 - Potenciação (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=1059
