@@ -459,9 +459,10 @@ const Mod4 = (() => {
     expnegativo: ['Portal da OBMEP (IMPA): Potenciação'],
     raizes: ['Portal da OBMEP (IMPA): Potenciação'],
     simplificar: ['Portal da OBMEP (IMPA): Potenciação'],
-    opradicais: ['Portal da OBMEP (IMPA): Potenciação'],
+    opradicais: ['Portal da OBMEP (IMPA): Potenciação', 'Expressões Numéricas (exercícios)'],
+    racionalizar: ['Portal da OBMEP (IMPA): Expressões Numéricas (exercícios)', 'Números Complexos, forma algébrica (racionalização)'],
     expfracionario: ['Portal da OBMEP (IMPA): Potenciação'],
-    cientifica: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas', 'Potenciação']
+    cientifica: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas', 'Potências de Base 10 e Notação Científica']
   };
   TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
 

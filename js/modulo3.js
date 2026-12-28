@@ -526,11 +526,11 @@ const Mod3 = (() => {
     razao: ['Portal da OBMEP (IMPA): Razões e Proporções', 'Proporções e Conceitos Relacionados'],
     proporcao: ['Portal da OBMEP (IMPA): Proporções e Conceitos Relacionados'],
     grandezas: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta', 'Clubes de Matemática da OBMEP: Grandezas proporcionais'],
-    divprop: ['Portal da OBMEP (IMPA): Proporção e Conceitos Relacionados (exercícios)'],
+    divprop: ['Portal da OBMEP (IMPA): Proporção e Conceitos Relacionados (exercícios)', 'Números Diretamente e Inversamente Proporcionais', 'Secretaria de Educação do Pará: Caderno do Estudante (3º ano do Ensino Médio)'],
     regra3: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
     composta: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
-    porcentagem: ['Portal da OBMEP (IMPA): Frações como Porcentagem'],
-    variacao: ['Portal da OBMEP (IMPA): Frações como Porcentagem'],
+    porcentagem: ['Portal da OBMEP (IMPA): Frações como Porcentagem', 'Porcentagem'],
+    variacao: ['Portal da OBMEP (IMPA): Frações como Porcentagem', 'Introdução à Porcentagem'],
     sucessivos: ['Portal da OBMEP (IMPA): Frações como Porcentagem']
   };
   TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });

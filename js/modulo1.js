@@ -383,7 +383,8 @@ const Mod1 = (() => {
     multiplicacao: ['Portal da OBMEP (IMPA): Operações básicas'],
     divisao: ['Portal da OBMEP (IMPA): Operações com números na forma decimal (algoritmo da divisão)'],
     decimais: ['Portal da OBMEP (IMPA): Operações básicas', 'Operações com números na forma decimal'],
-    sinais: ['Portal da OBMEP (IMPA): Números Inteiros e Operações']
+    sinais: ['Portal da OBMEP (IMPA): Números Inteiros e Operações', 'OBMEP: Iniciação à Aritmética', 'Secretaria da Educação de Goiás: Números inteiros'],
+    expressoes: ['Portal da OBMEP (IMPA): Frações e suas Operações, parte 5 (ordem das operações)']
   };
   TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
 

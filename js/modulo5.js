@@ -574,8 +574,9 @@ const Mod5 = (() => {
       ${conta([[`${X2} − 6x = 0`, 'os dois termos têm x'], ['x(x − 6) = 0', 'pus o x para fora do parêntese'], ['x = 0 ou x − 6 = 0', 'um dos dois tem que ser zero'], [b('x = 0 ou x = 6'), 'as duas raízes']])}
       <h3>Quando há os três termos: Bhaskara</h3>
       <p>Aqui se usa uma fórmula. Ela é comprida, mas é uma receita: siga na ordem. Vamos resolver <b>${X2} − 5x + 6 = 0</b>.</p>
+      <p><b>Antes de começar</b>, um dos lados precisa ser zero. Se a equação for ${X2} + 3x = 10, passe o 10 para a esquerda: ${X2} + 3x − 10 = 0. Aí o número sozinho é <b>−10</b>, e não 10.</p>
       <p><b>1. Ache a, b e c.</b> São os números da equação, com o sinal:</p>
-      <ul><li><b>a</b> é o número junto do ${X2}. Não há nada escrito, então é <b>1</b>.</li><li><b>b</b> é o número junto do x: <b>−5</b>.</li><li><b>c</b> é o número sozinho: <b>6</b>.</li></ul>
+      <ul><li><b>a</b> é o número junto do ${X2}. Não há nada escrito, então é <b>1</b>. (O a nunca é zero: sem o ${X2}, a equação seria do 1º grau.)</li><li><b>b</b> é o número junto do x: <b>−5</b>.</li><li><b>c</b> é o número sozinho: <b>6</b>.</li></ul>
       <p><b>2. Calcule o delta</b>, que se escreve Δ. A conta é Δ = b<sup>2</sup> − 4ac, ou seja, b vezes b, menos 4 vezes a vezes c:</p>
       ${conta([['(−5) × (−5) = 25', 'b vezes b'], ['4 × 1 × 6 = 24', '4 vezes a vezes c'], [b('Δ = 25 − 24 = 1'), 'o primeiro menos o segundo']])}
       <p><b>3. Tire a raiz quadrada do Δ:</b> que número vezes ele mesmo dá 1? É o 1.</p>
@@ -612,12 +613,14 @@ const Mod5 = (() => {
   // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
   // assunto sem fonte não entra aqui e fica sem rodapé
   const FONTES = {
+    valor: ['Portal da OBMEP (IMPA): Expressões Algébricas e Polinômios'],
+    polinomios: ['Portal da OBMEP (IMPA): Expressões Algébricas e Polinômios'],
     notaveis: ['Portal da OBMEP (IMPA): Produtos Notáveis e Fatoração'],
     equacao1: ['Portal da OBMEP (IMPA): Equações do 1º grau'],
     inequacao: ['Portal da OBMEP (IMPA): Equações e Inequações do 1º grau'],
     sistemas: ['Portal da OBMEP (IMPA): Sistemas de Equações do 1º grau'],
-    segundo: ['Portal da OBMEP (IMPA): Equações do 2º grau'],
-    girard: ['Portal da OBMEP (IMPA): Equações do 2º grau']
+    segundo: ['Portal da OBMEP (IMPA): Equações do 2º grau, Resultados Básicos'],
+    girard: ['Portal da OBMEP (IMPA): Equações do 2º grau, Relações entre Coeficientes e Raízes']
   };
   TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
 
