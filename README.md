@@ -54,6 +54,9 @@ Os textos e exercícios foram escritos para o app. As regras foram comparadas co
 - Operações básicas (página do módulo: multiplicação e divisão de decimais): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=60
 - Operações com números na forma decimal: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/bxw5mu8obz4kg.pdf
 - Números Inteiros e Operações: https://portaldaobmep.impa.br/uploads/material_teorico/qfne9kwjjzns.pdf
+- Frações e suas Operações, parte 5 (ordem das operações: parênteses, colchetes, chaves; potências, × e ÷, + e −): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/648eh69lj7488.pdf
+- Iniciação à Aritmética, apostila 1 da OBMEP, capítulo 3 (subtração como soma do oposto e sinais na multiplicação): https://www.obmep.org.br/docs/apostila1.pdf
+- Secretaria da Educação de Goiás, 7º ano, atividade 6 (sinais na multiplicação e na divisão): https://portal.educacao.go.gov.br/wp-content/uploads/2021/03/Atividade-6-7o-ano-MAT-Conjunto-Numeros-inteiros-associacao-com-pontos-da-reta-numerica-e-operacoes.pdf
 
 **Módulo 2**
 - Critérios de Divisibilidade: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/gfuewdw2kdcg4.pdf
@@ -61,8 +64,10 @@ Os textos e exercícios foram escritos para o app. As regras foram comparadas co
 - Quantidade de divisores (inclui a fatoração): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/c9bwn0qjoagww.pdf
 - MDC e MMC, parte 1: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/8ex39lt2qn8kw.pdf
 - MDC e MMC, parte 2: https://portaldaobmep.impa.br/uploads/material_teorico/7tnfwbrlgyo0s.pdf
+- MDC e MMC, exercícios resolvidos (MDC pela tabela de divisões): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material/8bkltnn1wtwcs.pdf
 - Frações, o Primeiro Contato (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=28
 - Frações e suas Operações, parte 1: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/3y0j4wybcp44k.pdf
+- Secretaria da Educação de São Paulo, 6º ano, Fração da forma mista I (nome "fração imprópria" e conversão): https://acervocmsp.educacao.sp.gov.br/97699/549912.pdf
 - Clubes de Matemática da OBMEP, soma de frações com MMC: https://clubes.obmep.org.br/blog/malabarismos-aritmeticos-e-algebricos-sala-1/
 - Notação Científica e Dízimas Periódicas: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/1qtwjeaa5f7s.pdf
 
@@ -70,21 +75,33 @@ Os textos e exercícios foram escritos para o app. As regras foram comparadas co
 - Razões e Proporções (página do módulo: escala e velocidade média): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=57
 - Proporções e Conceitos Relacionados: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/4otxo8876ayo0.pdf
 - Proporção e Conceitos Relacionados, exercícios (divisão proporcional): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material/rlsles28o5k.pdf
+- Números Diretamente e Inversamente Proporcionais: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/c89zmw0n6cgks.pdf
+- Secretaria de Educação do Pará, Caderno do Estudante, 3º ano do Ensino Médio (divisão direta e inversa ao mesmo tempo): https://www.seduc.pa.gov.br/site/public/upload/arquivo/saeb/Matematica%20-%203%C2%BAano%20EM%20-%20Caderno%20do%20Estudante-2f165.pdf
 - Regra de Três Simples e Composta: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/cerygqoxg9w04.pdf
 - Clubes de Matemática da OBMEP, grandezas proporcionais: https://clubes.obmep.org.br/blog/sala-de-estudo-grandezas-proporcionais-regras-de-tres-e-aplicacoes/
 - Frações como Porcentagem, parte 2: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/t2b4k2gc56ows.pdf
+- Porcentagem (achar o total, exemplo 6): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/cfea7ykbmvscc.pdf
+- Introdução à Porcentagem (voltar ao valor de antes): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/ddyecs8bh1s8w.pdf
 
 **Módulo 4**
 - Potenciação (potências, raízes e expoente fracionário): https://portaldaobmep.impa.br/uploads/material_teorico/hjcyue2k9jww8.pdf
 - Notação Científica e Dízimas Periódicas: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/1qtwjeaa5f7s.pdf
 - Potenciação (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=1059
+- Potências de Base 10 e Notação Científica (multiplicar, dividir e ajustar): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/10szni9ei1zk88.pdf
+- Expressões Numéricas, exercícios (soma de radicais e raiz no denominador): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material/expressoes2.pdf
+- Números Complexos, forma algébrica, observação 4 (racionalizar denominador com soma): https://portaldaobmep.impa.br/uploads/material_teorico/czmvz5lka1448.pdf
 
 ## Fontes de conferência do Módulo 5
 
-Os textos e exercícios foram escritos para o app. Os assuntos e as regras foram conferidos nos módulos gratuitos do Portal da OBMEP (IMPA):
+Os textos e exercícios foram escritos para o app. As aulas foram comparadas ponto a ponto com o texto dos materiais da OBMEP (IMPA) em 28/12/2026:
 
-- Produtos notáveis e fatoração: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=14
-- Equações e inequações do 1º grau: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44
-- Material teórico da OBMEP, equações do 1º grau (prof. Francisco Bruno Holanda), conferido em 26/12/2026: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/5w5mm3k6nicko.pdf
-- Sistemas de equações do 1º grau: https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=24
-- Equações do 2º grau (fórmula resolvente, soma e produto): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=25
+- Expressões Algébricas e Polinômios, parte 1 (valor numérico, termos semelhantes, soma, subtração e multiplicação): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/obzaw9ix44ggk.pdf
+- Produtos Notáveis, parte 1: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/hdiff1twchwg8.pdf
+- Produtos notáveis e fatoração (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=14
+- Equações do 1º grau (prof. Francisco Bruno Holanda): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/5w5mm3k6nicko.pdf
+- Inequações: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/8c5r7fybe0kcc.pdf
+- Equações e inequações do 1º grau (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=44
+- Sistemas de Equações do 1º grau (adição e substituição): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/ddxv6wgo91k40.pdf
+- Equações do 2º grau, Resultados Básicos, parte 1 (x² = c, produto igual a zero): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/hdbg5325ylw8o.pdf
+- Equações do 2º grau, Resultados Básicos, parte 2 (fórmula de Bhaskara e Δ): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/8inqvr0zk4so0.pdf
+- Relações entre Coeficientes e Raízes, parte 1 (soma e produto): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/4zs9olz7ab4sw.pdf
