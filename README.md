@@ -5,7 +5,7 @@ Grátis, do básico à álgebra. Para escola, ENEM e concursos.
 App gratuito para aprender e praticar Matemática, com correção passo a passo.
 Começou como um treino de tabuada e agora cresce em módulos.
 
-**Acesse:** https://elnyeducacao.com.br/tabuada/
+**Acesse:** https://elnyeducacao.com.br/matematica/
 
 ## Como funciona
 
