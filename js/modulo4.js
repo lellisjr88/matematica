@@ -451,6 +451,20 @@ const Mod4 = (() => {
     }
   ];
 
+  // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
+  // assunto sem fonte não entra aqui e fica sem rodapé
+  const FONTES = {
+    potencias: ['Portal da OBMEP (IMPA): Potenciação'],
+    propriedades: ['Portal da OBMEP (IMPA): Potenciação'],
+    expnegativo: ['Portal da OBMEP (IMPA): Potenciação'],
+    raizes: ['Portal da OBMEP (IMPA): Potenciação'],
+    simplificar: ['Portal da OBMEP (IMPA): Potenciação'],
+    opradicais: ['Portal da OBMEP (IMPA): Potenciação'],
+    expfracionario: ['Portal da OBMEP (IMPA): Potenciação'],
+    cientifica: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas', 'Potenciação']
+  };
+  TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
+
   return { TOPICOS, virgula, pares, extenso };
 })();
 if (typeof module !== 'undefined') module.exports = Mod4;

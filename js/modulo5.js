@@ -609,6 +609,18 @@ const Mod5 = (() => {
     }
   ];
 
+  // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
+  // assunto sem fonte não entra aqui e fica sem rodapé
+  const FONTES = {
+    notaveis: ['Portal da OBMEP (IMPA): Produtos Notáveis e Fatoração'],
+    equacao1: ['Portal da OBMEP (IMPA): Equações do 1º grau'],
+    inequacao: ['Portal da OBMEP (IMPA): Equações e Inequações do 1º grau'],
+    sistemas: ['Portal da OBMEP (IMPA): Sistemas de Equações do 1º grau'],
+    segundo: ['Portal da OBMEP (IMPA): Equações do 2º grau'],
+    girard: ['Portal da OBMEP (IMPA): Equações do 2º grau']
+  };
+  TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
+
   return { TOPICOS, poli, bhaskara };
 })();
 if (typeof module !== 'undefined') module.exports = Mod5;

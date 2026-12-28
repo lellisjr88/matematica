@@ -520,6 +520,21 @@ const Mod3 = (() => {
     }
   ];
 
+  // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
+  // assunto sem fonte não entra aqui e fica sem rodapé
+  const FONTES = {
+    razao: ['Portal da OBMEP (IMPA): Razões e Proporções', 'Proporções e Conceitos Relacionados'],
+    proporcao: ['Portal da OBMEP (IMPA): Proporções e Conceitos Relacionados'],
+    grandezas: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta', 'Clubes de Matemática da OBMEP: Grandezas proporcionais'],
+    divprop: ['Portal da OBMEP (IMPA): Proporção e Conceitos Relacionados (exercícios)'],
+    regra3: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
+    composta: ['Portal da OBMEP (IMPA): Regra de Três Simples e Composta'],
+    porcentagem: ['Portal da OBMEP (IMPA): Frações como Porcentagem'],
+    variacao: ['Portal da OBMEP (IMPA): Frações como Porcentagem'],
+    sucessivos: ['Portal da OBMEP (IMPA): Frações como Porcentagem']
+  };
+  TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
+
   return { TOPICOS, itemR3, razao, proporcao, divprop, porcentagem, variacao, sucessivos };
 })();
 if (typeof module !== 'undefined') module.exports = Mod3;

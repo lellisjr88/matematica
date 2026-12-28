@@ -477,6 +477,21 @@ const Mod2 = (() => {
     }
   ];
 
+  // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
+  // assunto sem fonte não entra aqui e fica sem rodapé
+  const FONTES = {
+    divisibilidade: ['Portal da OBMEP (IMPA): Critérios de Divisibilidade'],
+    primos: ['Portal da OBMEP (IMPA): Números primos'],
+    fatoracao: ['Portal da OBMEP (IMPA): Quantidade de divisores'],
+    divisores: ['Portal da OBMEP (IMPA): Quantidade de divisores'],
+    mmcmdc: ['Portal da OBMEP (IMPA): MDC e MMC, partes 1 e 2'],
+    situacoes: ['Portal da OBMEP (IMPA): MDC e MMC, partes 1 e 2'],
+    fracoes: ['Portal da OBMEP (IMPA): Frações, o Primeiro Contato', 'Frações e suas Operações', 'Clubes de Matemática da OBMEP'],
+    mistos: ['Portal da OBMEP (IMPA): Frações e suas Operações'],
+    dizimas: ['Portal da OBMEP (IMPA): Notação Científica e Dízimas Periódicas']
+  };
+  TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
+
   return { TOPICOS, mdc, mmc, ehPrimo, potencias, divisoresDe, dizima, fracoes, mistos, mmcmdc };
 })();
 if (typeof module !== 'undefined') module.exports = Mod2;

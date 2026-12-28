@@ -321,7 +321,7 @@ const Mod1 = (() => {
       texto: `<p>Na <b>adição</b>, os números somados são as <b>parcelas</b> e o resultado é a <b>soma</b>. Na <b>subtração</b>, fazemos <b>minuendo − subtraendo = diferença</b>.</p>
       <p>Para fazer no papel, <b>arme a conta</b>: unidade embaixo de unidade, dezena embaixo de dezena, e assim por diante. Depois resolva <b>coluna por coluna, da direita para a esquerda</b>.</p>
       <div class="ex-lado"><div><b>Adição com “vai um”</b>${somaArmada(347, 285).pronta}</div><div><b>Subtração com “empresta”</b>${subArmada(532, 287).pronta}</div></div>
-      <ul><li><b>Vai um:</b> se a coluna dá 10 ou mais, escreva só a unidade e leve o 1 para a coluna da esquerda (os números pequenos em laranja).</li>
+      <ul><li><b>Vai um:</b> se a coluna dá 10 ou mais, escreva só a unidade e leve o 1 para a coluna da esquerda (o número pequeno em cima).</li>
       <li><b>Empresta:</b> se o algarismo de cima é menor que o de baixo, ele pega 1 da coluna da esquerda e ganha 10. A coluna que emprestou fica com 1 a menos (o algarismo riscado).</li></ul>
       <div class="regra"><b>Prova real:</b> diferença + subtraendo tem que dar o minuendo. Use para conferir na prova.</div>`
     },
@@ -376,6 +376,16 @@ const Mod1 = (() => {
       <p>No exemplo abaixo, a parte que está sendo resolvida em cada passo fica destacada.</p>`
     }
   ];
+
+  // ================= FONTES (nomes no rodapé da aula; endereços no README) =================
+  // assunto sem fonte não entra aqui e fica sem rodapé
+  const FONTES = {
+    multiplicacao: ['Portal da OBMEP (IMPA): Operações básicas'],
+    divisao: ['Portal da OBMEP (IMPA): Operações com números na forma decimal (algoritmo da divisão)'],
+    decimais: ['Portal da OBMEP (IMPA): Operações básicas', 'Operações com números na forma decimal'],
+    sinais: ['Portal da OBMEP (IMPA): Números Inteiros e Operações']
+  };
+  TOPICOS.forEach(t => { if (FONTES[t.id]) t.fontes = FONTES[t.id]; });
 
   return { TOPICOS, tabuada, adicao, multiplicacao, divisao, decimais, sinais, expressoes, resolve, tokens };
 })();
