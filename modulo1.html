@@ -7,7 +7,7 @@
 <meta name="description" content="Tabuada, adição, subtração, multiplicação, divisão com resto, decimais, regra de sinais e expressões numéricas. Exercícios gerados na hora, com correção passo a passo. Grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=14">
+<link rel="stylesheet" href="css/app.css?v=15">
 <script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
 </head>
 <body>
@@ -41,8 +41,8 @@
 
 <footer>Exercícios gerados pelo próprio app, com explicações escritas para ele. Seu progresso fica salvo só neste aparelho.</footer>
 
-<script src="js/motor.js?v=14"></script>
-<script src="js/modulo1.js?v=14"></script>
+<script src="js/motor.js?v=15"></script>
+<script src="js/modulo1.js?v=15"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -82,11 +82,16 @@ function desenharEscolha() {
   }
 }
 
+// rodapé da aula: nomes das fontes oficiais; sem fontes, não aparece
+function rodape(t) {
+  return t.fontes && t.fontes.length ? `<p class="fontes"><b>Fontes oficiais:</b> ${t.fontes.join('; ')}.</p>` : '';
+}
+
 function desenharConteudo() {
   const top = T.find(x => x.id === est.topico), area = $('area');
   $('texto').hidden = est.modo !== 'aprender';
   if (est.modo === 'aprender') {
-    $('texto').innerHTML = `<h2>${top.nome}</h2>${top.texto}`;
+    $('texto').innerHTML = `<h2>${top.nome}</h2>${top.texto}${rodape(top)}`;
     area.innerHTML = '<h2>Exemplo passo a passo</h2><div id="ex"></div>';
     M.exemplo($('ex'), () => top.gerar(2));
   } else if (est.modo === 'praticar' && top.id === 'tabuada') {

@@ -45,7 +45,39 @@ js/modulo5.js     geradores e textos do Módulo 5
 Site estático: não precisa de instalação nem servidor. Para testar no computador, abra o `index.html` no navegador.
 
 ## Regra de conteúdo
-Só entra em uma aula o que tem **fonte oficial**: norma, lei, órgão público, entidade que mantém o padrão ou o fabricante do produto. Sem fonte oficial, não entra. A fonte e a data da conferência ficam anotadas neste arquivo. As aulas publicadas antes desta regra (27/12/2026) estão sendo conferidas aos poucos.
+O rodapé de cada aula mostra os nomes das **fontes oficiais** usadas na conferência; os endereços ficam neste arquivo. Conteúdo básico sem fonte anotada fica sem rodapé e só sai se estiver errado. O que precisa de comprovação e não tem fonte não entra.
+
+## Fontes de conferência dos Módulos 1 a 4 (28/12/2026)
+Os textos e exercícios foram escritos para o app. As regras foram comparadas com o material gratuito da OBMEP (IMPA):
+
+**Módulo 1**
+- Operações básicas (página do módulo: multiplicação e divisão de decimais): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=60
+- Operações com números na forma decimal: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/bxw5mu8obz4kg.pdf
+- Números Inteiros e Operações: https://portaldaobmep.impa.br/uploads/material_teorico/qfne9kwjjzns.pdf
+
+**Módulo 2**
+- Critérios de Divisibilidade: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/gfuewdw2kdcg4.pdf
+- Números primos: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/4zbwjixya9kwk.pdf
+- Quantidade de divisores (inclui a fatoração): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/c9bwn0qjoagww.pdf
+- MDC e MMC, parte 1: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/8ex39lt2qn8kw.pdf
+- MDC e MMC, parte 2: https://portaldaobmep.impa.br/uploads/material_teorico/7tnfwbrlgyo0s.pdf
+- Frações, o Primeiro Contato (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=28
+- Frações e suas Operações, parte 1: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/3y0j4wybcp44k.pdf
+- Clubes de Matemática da OBMEP, soma de frações com MMC: https://clubes.obmep.org.br/blog/malabarismos-aritmeticos-e-algebricos-sala-1/
+- Notação Científica e Dízimas Periódicas: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/1qtwjeaa5f7s.pdf
+
+**Módulo 3**
+- Razões e Proporções (página do módulo: escala e velocidade média): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=57
+- Proporções e Conceitos Relacionados: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/4otxo8876ayo0.pdf
+- Proporção e Conceitos Relacionados, exercícios (divisão proporcional): https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material/rlsles28o5k.pdf
+- Regra de Três Simples e Composta: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/cerygqoxg9w04.pdf
+- Clubes de Matemática da OBMEP, grandezas proporcionais: https://clubes.obmep.org.br/blog/sala-de-estudo-grandezas-proporcionais-regras-de-tres-e-aplicacoes/
+- Frações como Porcentagem, parte 2: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/t2b4k2gc56ows.pdf
+
+**Módulo 4**
+- Potenciação (potências, raízes e expoente fracionário): https://portaldaobmep.impa.br/uploads/material_teorico/hjcyue2k9jww8.pdf
+- Notação Científica e Dízimas Periódicas: https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/1qtwjeaa5f7s.pdf
+- Potenciação (página do módulo): https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=1059
 
 ## Fontes de conferência do Módulo 5
 
