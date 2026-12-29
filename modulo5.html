@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/matematica/modulo5.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ELNY Educação">
 <meta property="og:locale" content="pt_BR">
@@ -20,12 +21,12 @@
 <meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fontes/fontes.css">
-<link rel="stylesheet" href="css/app.css?v=21">
+<link rel="stylesheet" href="css/app.css?v=22">
 <script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
 </head>
 <body>
 <header><div class="in">
-  <a class="voltar" href="./"><span aria-hidden="true">←</span>Voltar aos módulos</a>
+  <a class="voltar" href="/matematica/"><span aria-hidden="true">←</span>Voltar aos módulos</a>
   <h1>Módulo 5 · Álgebra</h1>
   <div class="tabs" role="tablist" aria-label="Modo de estudo">
     <button role="tab" data-modo="aprender" aria-selected="false">Aprender</button>
@@ -47,21 +48,29 @@
 
 <footer>Exercícios gerados pelo próprio app, com explicações escritas para ele. Seu progresso fica salvo só neste aparelho. <a href="/privacidade/">Privacidade</a>.</footer>
 
-<script src="js/motor.js?v=21"></script>
-<script src="js/modulo5.js?v=21"></script>
+<script src="js/motor.js?v=22"></script>
+<script src="js/enderecos.js?v=22"></script>
+<script src="js/modulo5.js?v=22"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
+const BASE = '/matematica/', PAGINA = 'modulo5.html', MODULO = 'Módulo 5 · Álgebra';
 const T = Mod5.TOPICOS, NIVEIS = ['Fácil', 'Médio', 'Difícil'];
 const est = { modo: 'praticar', topico: T[0].id, nivel: M.guarda.get('mat-nivel', 1) };
 
 // lê o endereço: modulo5.html#praticar/segundo
 function lerHash() {
   const [m, t] = location.hash.slice(1).split('/');
+  const aula = T.find(x => location.pathname === BASE + ENDERECOS[x.id] + '/');
+  if (!m && aula) { est.modo = 'aprender'; est.topico = aula.id; return; }
   if (['aprender', 'praticar', 'desafio'].includes(m)) est.modo = m;
   if (T.some(x => x.id === t)) est.topico = t;
 }
-function gravarHash() { history.replaceState(null, '', '#' + est.modo + (est.modo === 'desafio' ? '' : '/' + est.topico)); }
+function gravarHash() {
+  const aula = est.modo === 'aprender', t = T.find(x => x.id === est.topico);
+  history.replaceState(null, '', aula ? BASE + ENDERECOS[est.topico] + '/' : BASE + PAGINA + '#' + est.modo + (est.modo === 'desafio' ? '' : '/' + est.topico));
+  document.title = aula ? `${t.nome} | ${MODULO.split(' · ')[1]} | ELNY Matemática` : MODULO + ' — ELNY Matemática';
+}
 
 function desenharEscolha() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.modo === est.modo));
@@ -70,6 +79,7 @@ function desenharEscolha() {
   $('topicos').hidden = desafio;
   $('topicos').innerHTML = T.map(x => {
     const p = M.aproveitamento(x.id);
+    if (est.modo === 'aprender') return `<a href="${BASE + ENDERECOS[x.id]}/" data-t="${x.id}"${x.id === est.topico ? ' aria-current="page"' : ''}>${x.nome}</a>`;
     return `<button type="button" data-t="${x.id}" aria-pressed="${x.id === est.topico}">${x.nome}${p !== null && est.modo === 'praticar' ? `<small>${p}%</small>` : ''}</button>`;
   }).join('');
   $('nivel-box').hidden = est.modo === 'aprender';
@@ -102,9 +112,9 @@ function desenharConteudo() {
 
 const tudo = () => { gravarHash(); desenharEscolha(); desenharConteudo(); };
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.modo = b.dataset.modo; tudo(); } });
-$('topicos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.topico = b.dataset.t; tudo(); } });
+$('topicos').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); est.topico = b.dataset.t; tudo(); } });
 $('nivel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.nivel = +b.dataset.n; M.guarda.set('mat-nivel', est.nivel); desenharEscolha(); desenharConteudo(); } });
-window.addEventListener('hashchange', () => { lerHash(); desenharEscolha(); desenharConteudo(); });
+window.addEventListener('hashchange', () => { lerHash(); tudo(); });
 lerHash(); tudo();
 }
 </script>

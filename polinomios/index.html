@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polinômios | Álgebra | ELNY Matemática</title>
+<meta name="description" content="Polinômios, passo a passo e grátis. O nome assusta, mas um polinômio só responde: o que eu tenho, separado por tipo? Há 5 caixas com x balas cada e mais 3…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/matematica/polinomios/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Polinômios | Álgebra | ELNY Matemática">
+<meta property="og:description" content="Polinômios, passo a passo e grátis. O nome assusta, mas um polinômio só responde: o que eu tenho, separado por tipo? Há 5 caixas com x balas cada e mais 3…">
+<meta property="og:url" content="https://elnyeducacao.com.br/matematica/polinomios/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/matematica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in">
+  <a class="voltar" href="/matematica/"><span aria-hidden="true">←</span>Voltar aos módulos</a>
+  <h1>Módulo 5 · Álgebra</h1>
+  <div class="tabs" role="tablist" aria-label="Modo de estudo">
+    <button role="tab" data-modo="aprender" aria-selected="true">Aprender</button>
+    <button role="tab" data-modo="praticar" aria-selected="false">Praticar</button>
+    <button role="tab" data-modo="desafio" aria-selected="false">Desafio</button>
+  </div>
+</div></header>
+
+<main role="tabpanel">
+  <section class="card" id="escolha">
+    <h2 id="escolha-t">Escolha o assunto</h2>
+    <div class="chips" id="topicos"><a href="/matematica/valor-numerico-expressao-algebrica/">Valor numérico</a><a href="/matematica/polinomios/" aria-current="page">Polinômios</a><a href="/matematica/produtos-notaveis/">Produtos notáveis</a><a href="/matematica/equacao-do-1-grau/">Equação do 1º grau</a><a href="/matematica/inequacao-do-1-grau/">Inequação do 1º grau</a><a href="/matematica/sistemas-de-equacoes/">Sistemas de equações</a><a href="/matematica/equacao-do-2-grau/">Equação do 2º grau</a><a href="/matematica/soma-e-produto-das-raizes/">Soma e produto</a></div>
+    <div class="nivel" id="nivel-box" hidden><span>Nível:</span><div class="chips" id="nivel"></div></div>
+  </section>
+  <section class="card texto aula" id="texto"><h2>Polinômios</h2><p>O nome assusta, mas um <b>polinômio</b> só responde: <b>o que eu tenho, separado por tipo?</b></p><h3>Uma situação</h3><p>Há 5 caixas com x balas cada e mais 3 balas soltas. Como escrever tudo isso?</p><div class="balas" role="img" aria-label="5 caixas com x balas cada e mais 3 balas soltas"><i class="cxb">x</i><i class="cxb">x</i><i class="cxb">x</i><i class="cxb">x</i><i class="cxb">x</i><b>+</b><i class="bala"></i><i class="bala"></i><i class="bala"></i></div><p class="eq3">5x + 3</p><p>Cada pedaço da soma se chama <b>termo</b>: aqui são dois, o 5x e o 3.</p>
+      <h3>Só se junta o que é do mesmo tipo</h3>
+      <p>Pense de novo nas caixas com x balas. 2 caixas mais 3 caixas são 5 caixas:</p>
+      <p class="eq3">2x + 3x = 5x</p>
+      <p>Mas 2 caixas e 3 balas soltas não viram 5 de nada, porque são coisas diferentes. <b>2x + 3 fica como está.</b></p>
+      <p>O mesmo vale para x e x<sup>2</sup>: são tipos diferentes e não se juntam.</p>
+      <h3>Somar</h3>
+      <p>Junte x com x e número com número:</p>
+      <ol class="pas"><li><span class="expr">(5x + 3) + (2x + 4)</span><span class="por">a conta</span></li><li><span class="expr">5x + 2x + 3 + 4</span><span class="por">pus os iguais lado a lado</span></li><li><span class="expr"><b>7x + 7</b></span><span class="por">5x + 2x = 7x e 3 + 4 = 7</span></li></ol>
+      <h3>Subtrair: cuidado com o parêntese</h3>
+      <p>O sinal de menos antes do parêntese vale para <b>tudo</b> o que está dentro. Por isso, ao tirar o parêntese, cada sinal de dentro se inverte:</p>
+      <ol class="pas"><li><span class="expr">(5x + 3) − (2x + 1)</span><span class="por">a conta</span></li><li><span class="expr">5x + 3 − 2x − 1</span><span class="por">o 2x e o 1 passaram a ser subtraídos</span></li><li><span class="expr"><b>3x + 2</b></span><span class="por">5x − 2x = 3x e 3 − 1 = 2</span></li></ol>
+      <p>Se dentro já houver um menos, ele vira mais: −(2x − 7) = −2x + 7.</p>
+      <h3>Multiplicar</h3>
+      <p>Primeiro, com um número só. 2 pacotes, cada um com 1 caixa e 3 balas, dão 2 caixas e 6 balas:</p>
+      <p class="eq3">2(x + 3) = 2x + 6</p>
+      <p>O número de fora multiplica <b>cada</b> termo de dentro. Isso se chama <b>distributiva</b>. Com dois parênteses é igual: cada termo do primeiro multiplica cada termo do segundo.</p>
+      <ol class="pas"><li><span class="expr">(x + 3)(x + 2)</span><span class="por">a conta</span></li><li><span class="expr">x<sup>2</sup> + 2x</span><span class="por">o x multiplicou o x e o 2</span></li><li><span class="expr">3x + 6</span><span class="por">o 3 multiplicou o x e o 2</span></li><li><span class="expr"><b>x<sup>2</sup> + 5x + 6</b></span><span class="por">juntei tudo: 2x + 3x = 5x</span></li></ol>
+      <div class="regra"><b>Em resumo:</b> na soma, junte só os do mesmo tipo. Na multiplicação, todos multiplicam todos, e x vezes x dá x<sup>2</sup>.</div><p class="fontes"><b>Fontes oficiais:</b> Portal da OBMEP (IMPA): Expressões Algébricas e Polinômios.</p></section>
+  <section class="card" id="extra" hidden></section>
+  <section class="card" id="area"></section>
+</main>
+
+<footer>Exercícios gerados pelo próprio app, com explicações escritas para ele. Seu progresso fica salvo só neste aparelho. <a href="/privacidade/">Privacidade</a>.</footer>
+
+<script src="/matematica/js/motor.js?v=22"></script>
+<script src="/matematica/js/enderecos.js?v=22"></script>
+<script src="/matematica/js/modulo5.js?v=22"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const BASE = '/matematica/', PAGINA = 'modulo5.html', MODULO = 'Módulo 5 · Álgebra';
+const T = Mod5.TOPICOS, NIVEIS = ['Fácil', 'Médio', 'Difícil'];
+const est = { modo: 'praticar', topico: T[0].id, nivel: M.guarda.get('mat-nivel', 1) };
+
+// lê o endereço: modulo5.html#praticar/segundo
+function lerHash() {
+  const [m, t] = location.hash.slice(1).split('/');
+  const aula = T.find(x => location.pathname === BASE + ENDERECOS[x.id] + '/');
+  if (!m && aula) { est.modo = 'aprender'; est.topico = aula.id; return; }
+  if (['aprender', 'praticar', 'desafio'].includes(m)) est.modo = m;
+  if (T.some(x => x.id === t)) est.topico = t;
+}
+function gravarHash() {
+  const aula = est.modo === 'aprender', t = T.find(x => x.id === est.topico);
+  history.replaceState(null, '', aula ? BASE + ENDERECOS[est.topico] + '/' : BASE + PAGINA + '#' + est.modo + (est.modo === 'desafio' ? '' : '/' + est.topico));
+  document.title = aula ? `${t.nome} | ${MODULO.split(' · ')[1]} | ELNY Matemática` : MODULO + ' — ELNY Matemática';
+}
+
+function desenharEscolha() {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.modo === est.modo));
+  const desafio = est.modo === 'desafio';
+  $('escolha-t').textContent = desafio ? 'Desafio com todos os assuntos do módulo' : 'Escolha o assunto';
+  $('topicos').hidden = desafio;
+  $('topicos').innerHTML = T.map(x => {
+    const p = M.aproveitamento(x.id);
+    if (est.modo === 'aprender') return `<a href="${BASE + ENDERECOS[x.id]}/" data-t="${x.id}"${x.id === est.topico ? ' aria-current="page"' : ''}>${x.nome}</a>`;
+    return `<button type="button" data-t="${x.id}" aria-pressed="${x.id === est.topico}">${x.nome}${p !== null && est.modo === 'praticar' ? `<small>${p}%</small>` : ''}</button>`;
+  }).join('');
+  $('nivel-box').hidden = est.modo === 'aprender';
+  $('nivel').innerHTML = NIVEIS.map((n, i) => `<button type="button" data-n="${i + 1}" aria-pressed="${est.nivel === i + 1}">${n}</button>`).join('');
+}
+
+// rodapé da aula: nomes das fontes oficiais; sem fontes, não aparece
+function rodape(t) {
+  return t.fontes && t.fontes.length ? `<p class="fontes"><b>Fontes oficiais:</b> ${t.fontes.join('; ')}.</p>` : '';
+}
+
+function desenharConteudo() {
+  const top = T.find(x => x.id === est.topico), area = $('area');
+  $('texto').hidden = est.modo !== 'aprender';
+  $('extra').hidden = est.modo !== 'aprender' || !top.extra;
+  if (est.modo === 'aprender') {
+    $('texto').innerHTML = `<h2>${top.nome}</h2>${top.texto}${rodape(top)}`;
+    area.innerHTML = '<h2>Exemplo passo a passo</h2><p>Tente pensar no próximo passo antes de tocar no botão. Os primeiros exemplos são os mais fáceis.</p><div id="ex"></div>';
+    let k = 0; // os três primeiros exemplos são fáceis; depois, médios
+    M.exemplo($('ex'), () => top.gerar(k++ < 3 ? 1 : 2));
+    if (top.extra) top.extra($('extra'));
+  } else if (est.modo === 'praticar') {
+    M.praticar(area, {
+      gerar: () => top.gerar(est.nivel), n: top.n || 10, topico: top.id, titulo: top.nome, dica: top.dica || ''
+    });
+  } else {
+    M.desafio(area, { gerar: () => M.pick(T).gerar(est.nivel), n: 10, chave: 'mod5-n' + est.nivel, nome: 'Módulo 5 · ' + NIVEIS[est.nivel - 1] });
+  }
+}
+
+const tudo = () => { gravarHash(); desenharEscolha(); desenharConteudo(); };
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.modo = b.dataset.modo; tudo(); } });
+$('topicos').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); est.topico = b.dataset.t; tudo(); } });
+$('nivel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.nivel = +b.dataset.n; M.guarda.set('mat-nivel', est.nivel); desenharEscolha(); desenharConteudo(); } });
+window.addEventListener('hashchange', () => { lerHash(); tudo(); });
+lerHash(); tudo();
+}
+</script>
+</body>
+</html>

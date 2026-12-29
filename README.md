@@ -42,7 +42,18 @@ js/modulo4.js     geradores e textos do Módulo 4
 js/modulo5.js     geradores e textos do Módulo 5
 ```
 
-Site estático: não precisa de instalação nem servidor. Para testar no computador, abra o `index.html` no navegador.
+Site estático: não precisa de instalação nem servidor. Para testar no computador, use um servidor local (as aulas têm endereço próprio e não abrem direto do arquivo).
+
+## Páginas de aula e Google
+Cada aula tem uma página própria, como `/matematica/fracoes/`, com o texto já escrito nela, para aparecer nas buscas. Essas pastas, o `js/enderecos.js` e o `sitemap.xml` são **gerados**: não edite à mão.
+
+Sempre que criar ou mudar uma aula, ou aumentar o `?v=`, rode na raiz do repositório e publique tudo junto:
+
+```
+node ferramentas/gerar-paginas.js
+```
+
+Um endereço publicado não muda, mesmo que o nome da aula mude. Os links antigos, com `#`, continuam funcionando.
 
 ## Regra de conteúdo
 O rodapé de cada aula mostra os nomes das **fontes oficiais** usadas na conferência; os endereços ficam neste arquivo. Conteúdo básico sem fonte anotada fica sem rodapé e só sai se estiver errado. O que precisa de comprovação e não tem fonte não entra.

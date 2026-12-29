@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soma e produto | Álgebra | ELNY Matemática</title>
+<meta name="description" content="Soma e produto, passo a passo e grátis. Esta aula é uma pergunta: que dois números têm esta soma e este produto? Produto é o resultado da multiplicação…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/matematica/soma-e-produto-das-raizes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Soma e produto | Álgebra | ELNY Matemática">
+<meta property="og:description" content="Soma e produto, passo a passo e grátis. Esta aula é uma pergunta: que dois números têm esta soma e este produto? Produto é o resultado da multiplicação…">
+<meta property="og:url" content="https://elnyeducacao.com.br/matematica/soma-e-produto-das-raizes/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/matematica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in">
+  <a class="voltar" href="/matematica/"><span aria-hidden="true">←</span>Voltar aos módulos</a>
+  <h1>Módulo 5 · Álgebra</h1>
+  <div class="tabs" role="tablist" aria-label="Modo de estudo">
+    <button role="tab" data-modo="aprender" aria-selected="true">Aprender</button>
+    <button role="tab" data-modo="praticar" aria-selected="false">Praticar</button>
+    <button role="tab" data-modo="desafio" aria-selected="false">Desafio</button>
+  </div>
+</div></header>
+
+<main role="tabpanel">
+  <section class="card" id="escolha">
+    <h2 id="escolha-t">Escolha o assunto</h2>
+    <div class="chips" id="topicos"><a href="/matematica/valor-numerico-expressao-algebrica/">Valor numérico</a><a href="/matematica/polinomios/">Polinômios</a><a href="/matematica/produtos-notaveis/">Produtos notáveis</a><a href="/matematica/equacao-do-1-grau/">Equação do 1º grau</a><a href="/matematica/inequacao-do-1-grau/">Inequação do 1º grau</a><a href="/matematica/sistemas-de-equacoes/">Sistemas de equações</a><a href="/matematica/equacao-do-2-grau/">Equação do 2º grau</a><a href="/matematica/soma-e-produto-das-raizes/" aria-current="page">Soma e produto</a></div>
+    <div class="nivel" id="nivel-box" hidden><span>Nível:</span><div class="chips" id="nivel"></div></div>
+  </section>
+  <section class="card texto aula" id="texto"><h2>Soma e produto</h2><h3>Uma adivinha</h3>
+      <p>Esta aula é uma pergunta: <b>que dois números têm esta soma e este produto?</b> Produto é o resultado da multiplicação.</p>
+      <p>Pensei em dois números. <b>Somados, dão 7. Multiplicados, dão 10.</b> Quais são?</p>
+      <p>Comece pela multiplicação, porque há poucas opções:</p>
+      <table><thead><tr><th>Dão 10</th><th>Somam</th></tr></thead><tbody><tr><td>1 × 10</td><td>11 ✗</td></tr><tr><td>2 × 5</td><td>7 ✓</td></tr></tbody></table>
+      <p>São <b>2 e 5</b>. Resolvendo a adivinha, você acaba de resolver esta equação do 2º grau:</p>
+      <p class="eq3">x<sup>2</sup> − 7x + 10 = 0</p>
+      <h3>Como ler a adivinha na equação</h3>
+      <p>Quando não há número escrito junto do x<sup>2</sup>:</p>
+      <ul><li>O número sozinho é o <b>produto</b> das raízes, o resultado da multiplicação: <b>10</b>.</li><li>O número junto do x, com o <b>sinal trocado</b>, é a <b>soma</b>: há −7, então a soma é <b>7</b>.</li></ul>
+      <h3>E os sinais?</h3>
+      <p>Se o produto for negativo, um número é positivo e o outro é negativo. Em x<sup>2</sup> − 2x − 15 = 0, o produto é −15 e a soma é 2. São <b>5 e −3</b>: 5 × (−3) = −15 e 5 + (−3) = 2.</p>
+      <h3>Se houver um número junto do x<sup>2</sup></h3>
+      <p>Divida por ele. Em 2x<sup>2</sup> − 14x + 20 = 0: soma 14 ÷ 2 = 7 e produto 20 ÷ 2 = 10. É a mesma adivinha.</p>
+      <p>Com as letras da equação: soma = <span class="fr"><span>−b</span><span>a</span></span> e produto = <span class="fr"><span>c</span><span>a</span></span>.</p>
+      <h3>O caminho de volta</h3>
+      <p>Conhece as raízes e quer a equação? Com raízes 3 e 4, a soma é 7 e o produto é 12. Então: x<sup>2</sup> <b>− 7</b>x <b>+ 12</b> = 0. A soma entra com o sinal trocado; o produto entra como está.</p>
+      <div class="regra"><b>Em resumo:</b> ache dois números que multiplicados dão o produto e somados dão a soma. Se não achar números inteiros, use Bhaskara.</div><p class="fontes"><b>Fontes oficiais:</b> Portal da OBMEP (IMPA): Equações do 2º grau, Relações entre Coeficientes e Raízes.</p></section>
+  <section class="card" id="extra" hidden></section>
+  <section class="card" id="area"></section>
+</main>
+
+<footer>Exercícios gerados pelo próprio app, com explicações escritas para ele. Seu progresso fica salvo só neste aparelho. <a href="/privacidade/">Privacidade</a>.</footer>
+
+<script src="/matematica/js/motor.js?v=22"></script>
+<script src="/matematica/js/enderecos.js?v=22"></script>
+<script src="/matematica/js/modulo5.js?v=22"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const BASE = '/matematica/', PAGINA = 'modulo5.html', MODULO = 'Módulo 5 · Álgebra';
+const T = Mod5.TOPICOS, NIVEIS = ['Fácil', 'Médio', 'Difícil'];
+const est = { modo: 'praticar', topico: T[0].id, nivel: M.guarda.get('mat-nivel', 1) };
+
+// lê o endereço: modulo5.html#praticar/segundo
+function lerHash() {
+  const [m, t] = location.hash.slice(1).split('/');
+  const aula = T.find(x => location.pathname === BASE + ENDERECOS[x.id] + '/');
+  if (!m && aula) { est.modo = 'aprender'; est.topico = aula.id; return; }
+  if (['aprender', 'praticar', 'desafio'].includes(m)) est.modo = m;
+  if (T.some(x => x.id === t)) est.topico = t;
+}
+function gravarHash() {
+  const aula = est.modo === 'aprender', t = T.find(x => x.id === est.topico);
+  history.replaceState(null, '', aula ? BASE + ENDERECOS[est.topico] + '/' : BASE + PAGINA + '#' + est.modo + (est.modo === 'desafio' ? '' : '/' + est.topico));
+  document.title = aula ? `${t.nome} | ${MODULO.split(' · ')[1]} | ELNY Matemática` : MODULO + ' — ELNY Matemática';
+}
+
+function desenharEscolha() {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.modo === est.modo));
+  const desafio = est.modo === 'desafio';
+  $('escolha-t').textContent = desafio ? 'Desafio com todos os assuntos do módulo' : 'Escolha o assunto';
+  $('topicos').hidden = desafio;
+  $('topicos').innerHTML = T.map(x => {
+    const p = M.aproveitamento(x.id);
+    if (est.modo === 'aprender') return `<a href="${BASE + ENDERECOS[x.id]}/" data-t="${x.id}"${x.id === est.topico ? ' aria-current="page"' : ''}>${x.nome}</a>`;
+    return `<button type="button" data-t="${x.id}" aria-pressed="${x.id === est.topico}">${x.nome}${p !== null && est.modo === 'praticar' ? `<small>${p}%</small>` : ''}</button>`;
+  }).join('');
+  $('nivel-box').hidden = est.modo === 'aprender';
+  $('nivel').innerHTML = NIVEIS.map((n, i) => `<button type="button" data-n="${i + 1}" aria-pressed="${est.nivel === i + 1}">${n}</button>`).join('');
+}
+
+// rodapé da aula: nomes das fontes oficiais; sem fontes, não aparece
+function rodape(t) {
+  return t.fontes && t.fontes.length ? `<p class="fontes"><b>Fontes oficiais:</b> ${t.fontes.join('; ')}.</p>` : '';
+}
+
+function desenharConteudo() {
+  const top = T.find(x => x.id === est.topico), area = $('area');
+  $('texto').hidden = est.modo !== 'aprender';
+  $('extra').hidden = est.modo !== 'aprender' || !top.extra;
+  if (est.modo === 'aprender') {
+    $('texto').innerHTML = `<h2>${top.nome}</h2>${top.texto}${rodape(top)}`;
+    area.innerHTML = '<h2>Exemplo passo a passo</h2><p>Tente pensar no próximo passo antes de tocar no botão. Os primeiros exemplos são os mais fáceis.</p><div id="ex"></div>';
+    let k = 0; // os três primeiros exemplos são fáceis; depois, médios
+    M.exemplo($('ex'), () => top.gerar(k++ < 3 ? 1 : 2));
+    if (top.extra) top.extra($('extra'));
+  } else if (est.modo === 'praticar') {
+    M.praticar(area, {
+      gerar: () => top.gerar(est.nivel), n: top.n || 10, topico: top.id, titulo: top.nome, dica: top.dica || ''
+    });
+  } else {
+    M.desafio(area, { gerar: () => M.pick(T).gerar(est.nivel), n: 10, chave: 'mod5-n' + est.nivel, nome: 'Módulo 5 · ' + NIVEIS[est.nivel - 1] });
+  }
+}
+
+const tudo = () => { gravarHash(); desenharEscolha(); desenharConteudo(); };
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.modo = b.dataset.modo; tudo(); } });
+$('topicos').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); est.topico = b.dataset.t; tudo(); } });
+$('nivel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.nivel = +b.dataset.n; M.guarda.set('mat-nivel', est.nivel); desenharEscolha(); desenharConteudo(); } });
+window.addEventListener('hashchange', () => { lerHash(); tudo(); });
+lerHash(); tudo();
+}
+</script>
+</body>
+</html>

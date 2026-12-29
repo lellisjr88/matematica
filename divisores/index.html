@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Página gerada por ferramentas/gerar-paginas.js: não edite aqui -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divisores | Divisibilidade e frações | ELNY Matemática</title>
+<meta name="description" content="Divisores, passo a passo e grátis. Os divisores respondem: de que tamanho podem ser os grupos para não sobrar ninguém? Uma turma de 12 alunos vai formar…">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://elnyeducacao.com.br/matematica/divisores/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ELNY Educação">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Divisores | Divisibilidade e frações | ELNY Matemática">
+<meta property="og:description" content="Divisores, passo a passo e grátis. Os divisores respondem: de que tamanho podem ser os grupos para não sobrar ninguém? Uma turma de 12 alunos vai formar…">
+<meta property="og:url" content="https://elnyeducacao.com.br/matematica/divisores/">
+<meta property="og:image" content="https://elnyeducacao.com.br/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ELNY Educação: conhecimento abre portas. E o melhor: pode ser gratuito">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fontes/fontes.css">
+<link rel="stylesheet" href="/matematica/css/app.css?v=22">
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
+</head>
+<body>
+<header><div class="in">
+  <a class="voltar" href="/matematica/"><span aria-hidden="true">←</span>Voltar aos módulos</a>
+  <h1>Módulo 2 · Divisibilidade e frações</h1>
+  <div class="tabs" role="tablist" aria-label="Modo de estudo">
+    <button role="tab" data-modo="aprender" aria-selected="true">Aprender</button>
+    <button role="tab" data-modo="praticar" aria-selected="false">Praticar</button>
+    <button role="tab" data-modo="desafio" aria-selected="false">Desafio</button>
+  </div>
+</div></header>
+
+<main role="tabpanel">
+  <section class="card" id="escolha">
+    <h2 id="escolha-t">Escolha o assunto</h2>
+    <div class="chips" id="topicos"><a href="/matematica/divisibilidade/">Divisibilidade</a><a href="/matematica/numeros-primos/">Números primos</a><a href="/matematica/fatoracao/">Fatoração</a><a href="/matematica/divisores/" aria-current="page">Divisores</a><a href="/matematica/mmc-e-mdc/">MMC e MDC</a><a href="/matematica/problemas-de-mmc-e-mdc/">MMC ou MDC?</a><a href="/matematica/fracoes/">Frações</a><a href="/matematica/numeros-mistos/">Números mistos</a><a href="/matematica/dizimas/">Dízimas</a></div>
+    <div class="nivel" id="nivel-box" hidden><span>Nível:</span><div class="chips" id="nivel"></div></div>
+  </section>
+  <section class="card texto" id="texto"><h2>Divisores</h2><p>Os <b>divisores</b> respondem: <b>de que tamanho podem ser os grupos para não sobrar ninguém?</b></p><h3>Uma situação</h3><p>Uma turma de 12 alunos vai formar equipes iguais. Equipes de 3 dão certo:</p><div class="pts" role="img" aria-label="12 bolinhas em 4 grupos de 3"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></div><p class="eq3">12 = 1 × 12 = 2 × 6 = 3 × 4</p><p>Os números que aparecem são os divisores de 12: 1, 2, 3, 4, 6 e 12. São 6. Para números pequenos, basta listar em pares assim.</p>
+      <h3>Contar sem listar</h3>
+      <p>Para números maiores, use a fatoração. Quantos divisores tem o 72?</p>
+      <ol><li>Fatore: 72 = 2<sup>3</sup> × 3<sup>2</sup>.</li><li>Some 1 a cada expoente: 3 + 1 = 4 e 2 + 1 = 3.</li><li>Multiplique: 4 × 3 = <b>12 divisores</b>.</li></ol>
+      <div class="regra">Por que somar 1? Porque o 2 pode aparecer 0, 1, 2 ou 3 vezes no divisor: são 4 escolhas, e não 3.</div><p class="fontes"><b>Fontes oficiais:</b> Portal da OBMEP (IMPA): Quantidade de divisores.</p></section>
+  <section class="card" id="extra" hidden></section>
+  <section class="card" id="area"></section>
+</main>
+
+<footer>Exercícios gerados pelo próprio app, com explicações escritas para ele. Seu progresso fica salvo só neste aparelho. <a href="/privacidade/">Privacidade</a>.</footer>
+
+<script src="/matematica/js/motor.js?v=22"></script>
+<script src="/matematica/js/enderecos.js?v=22"></script>
+<script src="/matematica/js/modulo2.js?v=22"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const BASE = '/matematica/', PAGINA = 'modulo2.html', MODULO = 'Módulo 2 · Divisibilidade e frações';
+const T = Mod2.TOPICOS, NIVEIS = ['Fácil', 'Médio', 'Difícil'];
+const est = { modo: 'praticar', topico: T[0].id, nivel: M.guarda.get('mat-nivel', 1) };
+
+// lê o endereço: modulo2.html#praticar/fracoes
+function lerHash() {
+  const [m, t] = location.hash.slice(1).split('/');
+  const aula = T.find(x => location.pathname === BASE + ENDERECOS[x.id] + '/');
+  if (!m && aula) { est.modo = 'aprender'; est.topico = aula.id; return; }
+  if (['aprender', 'praticar', 'desafio'].includes(m)) est.modo = m;
+  if (T.some(x => x.id === t)) est.topico = t;
+}
+function gravarHash() {
+  const aula = est.modo === 'aprender', t = T.find(x => x.id === est.topico);
+  history.replaceState(null, '', aula ? BASE + ENDERECOS[est.topico] + '/' : BASE + PAGINA + '#' + est.modo + (est.modo === 'desafio' ? '' : '/' + est.topico));
+  document.title = aula ? `${t.nome} | ${MODULO.split(' · ')[1]} | ELNY Matemática` : MODULO + ' — ELNY Matemática';
+}
+
+function desenharEscolha() {
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.modo === est.modo));
+  const desafio = est.modo === 'desafio';
+  $('escolha-t').textContent = desafio ? 'Desafio com todos os assuntos do módulo' : 'Escolha o assunto';
+  $('topicos').hidden = desafio;
+  $('topicos').innerHTML = T.map(x => {
+    const p = M.aproveitamento(x.id);
+    if (est.modo === 'aprender') return `<a href="${BASE + ENDERECOS[x.id]}/" data-t="${x.id}"${x.id === est.topico ? ' aria-current="page"' : ''}>${x.nome}</a>`;
+    return `<button type="button" data-t="${x.id}" aria-pressed="${x.id === est.topico}">${x.nome}${p !== null && est.modo === 'praticar' ? `<small>${p}%</small>` : ''}</button>`;
+  }).join('');
+  $('nivel-box').hidden = est.modo === 'aprender';
+  $('nivel').innerHTML = NIVEIS.map((n, i) => `<button type="button" data-n="${i + 1}" aria-pressed="${est.nivel === i + 1}">${n}</button>`).join('');
+}
+
+// rodapé da aula: nomes das fontes oficiais; sem fontes, não aparece
+function rodape(t) {
+  return t.fontes && t.fontes.length ? `<p class="fontes"><b>Fontes oficiais:</b> ${t.fontes.join('; ')}.</p>` : '';
+}
+
+function desenharConteudo() {
+  const top = T.find(x => x.id === est.topico), area = $('area');
+  $('texto').hidden = est.modo !== 'aprender';
+  $('extra').hidden = est.modo !== 'aprender' || !top.extra;
+  if (est.modo === 'aprender') {
+    $('texto').innerHTML = `<h2>${top.nome}</h2>${top.texto}${rodape(top)}`;
+    area.innerHTML = '<h2>Exemplo passo a passo</h2><div id="ex"></div>';
+    M.exemplo($('ex'), () => top.gerar(2));
+    if (top.extra) top.extra($('extra'));
+  } else if (est.modo === 'praticar') {
+    M.praticar(area, {
+      gerar: () => top.gerar(est.nivel), n: top.n || 10, topico: top.id, titulo: top.nome, dica: top.dica || ''
+    });
+  } else {
+    M.desafio(area, { gerar: () => M.pick(T).gerar(est.nivel), n: 10, chave: 'mod2-n' + est.nivel, nome: 'Módulo 2 · ' + NIVEIS[est.nivel - 1] });
+  }
+}
+
+const tudo = () => { gravarHash(); desenharEscolha(); desenharConteudo(); };
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.modo = b.dataset.modo; tudo(); } });
+$('topicos').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); est.topico = b.dataset.t; tudo(); } });
+$('nivel').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { est.nivel = +b.dataset.n; M.guarda.set('mat-nivel', est.nivel); desenharEscolha(); desenharConteudo(); } });
+window.addEventListener('hashchange', () => { lerHash(); tudo(); });
+lerHash(); tudo();
+}
+</script>
+</body>
+</html>
